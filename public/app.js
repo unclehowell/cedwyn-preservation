@@ -127,14 +127,14 @@
       if (!fallbackId) return '<p class="small-note">No central catalogue email is linked yet.</p>';
       return '<div class="email-card"><strong>' + esc(heading || 'Email record') + '</strong><p class="pending-note">Central catalogue record ' + esc(fallbackId) + ' is not present in the current cache snapshot.</p><a href="https://bucklerfamily.estate/catalogue/?id=' + encodeURIComponent(fallbackId) + '" target="_blank" rel="noopener">Open catalogue reference</a></div>';
     }
-    var html = '<div class="email-card"><h4>' + esc(heading || email.title || email.id) + '</h4>';
+    var html = '<div class="email-card" data-email-id="' + esc(email.id) + '"><h4>' + esc(heading || email.title || email.id) + '</h4>';
     html += '<div class="email-meta"><b>Catalogue record</b><span>' + esc(email.id) + ' · ' + esc(email.date || '') + '</span>';
     html += '<b>Direction</b><span>' + esc(email.direction || 'unknown') + '</span>';
     html += '<b>Recipient / holder</b><span>' + esc((email.institutions || []).join('; ') || 'Not listed') + '</span>';
     html += '<b>Subject</b><span>' + esc(email.subject || 'No subject') + '</span>';
     html += '<b>Transcript</b><span>' + esc(email.transcript_status || 'Not transcribed') + '</span></div>';
     if (email.transcript_public && email.transcript) html += '<pre class="email-body">' + esc(email.transcript) + '</pre>';
-    else html += '<p class="pending-note">Only public metadata is available in this cache. Restricted originals and attachments are not shown.</p>';
+    else html += '<p class="pending-note" data-email-body>Checking the central catalogue for its current public-safe transcript…</p>';
     if (email.catalogue_url) html += '<p><a href="' + esc(email.catalogue_url) + '" target="_blank" rel="noopener">Open email record in the central catalogue</a></p>';
     return html + '</div>';
   }
@@ -153,6 +153,31 @@
         (item.email ? emailCard(item.email, item.email_record_id, 'Reply email ' + item.email_record_id) : '') +
         '</article>';
     }).join('');
+  }
+  function loadLinkedEmails() {
+    var cards = Array.prototype.slice.call(els.dialogContent.querySelectorAll('[data-email-id]'));
+    cards.forEach(function (card) {
+      var id = card.getAttribute('data-email-id'), target = card.querySelector('[data-email-body]');
+      if (!id || !target) return;
+      fetch('/preservation/api/email/' + encodeURIComponent(id), {headers:{'accept':'application/json'}, cache:'no-store'})
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          if (!card.isConnected || !target.isConnected) return;
+          if (data.transcript_public && data.transcript) {
+            var pre = document.createElement('pre'); pre.className = 'email-body'; pre.textContent = data.transcript;
+            target.replaceWith(pre);
+            var status = card.querySelector('.email-meta');
+            if (status) {
+              var spans = status.querySelectorAll('span');
+              if (spans.length > 3) spans[3].textContent = data.transcript_status || 'Public-safe transcript';
+            }
+          } else {
+            target.textContent = data.message || data.transcript_status || 'Only public metadata is available. Restricted originals and attachments are not shown.';
+          }
+        }).catch(function () {
+          if (target.isConnected) target.textContent = 'The public-safe email transcript could not be refreshed. Open the catalogue record to check its current publication status.';
+        });
+    });
   }
   function openEntry(index) {
     var entry = visible[index];
@@ -182,6 +207,7 @@
     if (entry.note) html += '<section class="detail-section"><h3>Register note</h3><p>' + esc(entry.note) + '</p></section>';
     html += '<section class="detail-section"><p class="small-note">A preservation request is not confirmation that the institution applied or accepted a hold. Drafts and replies are not counted as sent notices. Cached messages are public-safe copies; restricted originals and attachments are not exposed here.</p></section>';
     els.dialogContent.innerHTML = html;
+    loadLinkedEmails();
     if (els.dialog.showModal) els.dialog.showModal(); else els.dialog.setAttribute('open', '');
   }
   function setCacheStatus(data, stale) {
