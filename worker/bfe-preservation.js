@@ -125,7 +125,7 @@ export default {
       const origin = req.headers.get('origin');
       if (origin && origin !== u.origin) return new Response('Cross-origin access is not enabled', { status: 403 });
       if (u.pathname === '/preservation/api/email' || u.pathname.startsWith('/preservation/api/email/')) {
-        const match = /^\\/preservation\\/api\\/email\\/(EV-[A-Z0-9-]+)$/.exec(u.pathname);
+        const match = /^\/preservation\/api\/email\/(EV-[A-Z0-9-]+)$/.exec(u.pathname);
         if (!match) return new Response('Not found', { status: 404 });
         const id = match[1];
         const dbResponse = await loadFile('_db/view.json', u, new Request(u.toString(), { method: 'GET', headers: req.headers }), ctx);
@@ -159,7 +159,7 @@ export default {
 
     let path = u.pathname.slice('/preservation/'.length);
     try { path = decodeURIComponent(path); } catch (_) { return new Response('Bad path', { status: 400 }); }
-    if (path.includes('..') || path.includes('\\') || path.startsWith('/')) return new Response('Bad path', { status: 400 });
+    if (path.includes('..') || path.includes('\') || path.startsWith('/')) return new Response('Bad path', { status: 400 });
     if (!path || path.endsWith('/')) path += 'index.html';
     const ext = (path.split('.').pop() || '').toLowerCase();
     if (!TYPES[ext]) return new Response('Not found', { status: 404, headers: baseHeaders('text/plain; charset=utf-8', false) });
