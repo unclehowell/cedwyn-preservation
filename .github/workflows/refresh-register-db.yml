@@ -1,0 +1,80 @@
+name: Preservation Register database
+
+on:
+  push:
+    branches:
+      - main
+      - feature/issue-1-database-backed-webapp
+    paths:
+      - 'public/register.json'
+      - 'public/_db/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'worker/**'
+      - 'public/app.js'
+      - 'public/app.css'
+      - '.github/workflows/refresh-register-db.yml'
+  pull_request:
+    paths:
+      - 'public/register.json'
+      - 'public/_db/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'worker/**'
+      - 'public/app.js'
+      - 'public/app.css'
+      - '.github/workflows/refresh-register-db.yml'
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preservation-register-db-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source JSON
+        run: |
+          python -m json.tool public/register.json >/dev/null
+          python -m json.tool public/_db/view.json >/dev/null
+      - name: Test central catalogue cache projection
+        run: python -m unittest discover -s tests -v
+      - name: Check front-end JavaScript
+        run: node --check public/app.js
+      - name: Check Worker JavaScript
+        run: node --check worker/bfe-preservation.js
+
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh linked central catalogue records
+        run: python scripts/refresh_db.py
+      - name: Commit cache changes only
+        run: |
+          if git diff --quiet -- public/_db/view.json; then
+            echo "The linked catalogue snapshot is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/_db/view.json
+          git commit -m "Refresh preservation register catalogue cache"
+          git push
