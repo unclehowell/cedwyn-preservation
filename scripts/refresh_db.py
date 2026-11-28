@@ -266,7 +266,7 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
             "public_transcripts": sum(1 for x in emails.values() if x.get("transcript_public")),
         },
         "entries": entries,
-        "emails": list(emails.values()),
+        "emails": sorted(emails.values(), key=lambda x: (x.get("date_sort") or "", x["id"])),
         "email_lookup": {k: v for k, v in message_to_record.items()},
     }
 
