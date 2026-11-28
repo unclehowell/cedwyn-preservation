@@ -64,7 +64,8 @@ class RefreshDatabaseTests(unittest.TestCase):
         view = db.build_view(self.register, self.index, self.parts, themes_doc={"themes":[{"id":"preservation","slot":56}]}, generated_at="2026-11-28T00:00:00Z")
         self.assertEqual(view["counts"]["institutions"], 1)
         self.assertEqual(view["counts"]["cached_emails"], 2)
-        self.assertTrue(view["emails"][0]["transcript_public"])
+        emails = {x["id"]: x for x in view["emails"]}
+        self.assertTrue(emails["EV-1001"]["transcript_public"])
         entry = view["entries"][0]
         self.assertEqual(entry["first_request"]["record_id"], "EV-1001")
         self.assertEqual(entry["first_request"]["email"]["transcript"], "Please preserve the relevant file.")
