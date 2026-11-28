@@ -72,6 +72,23 @@ class RefreshDatabaseTests(unittest.TestCase):
         self.assertEqual(entry["reply_timeline"][0]["email_record_id"], "EV-1002")
         self.assertEqual(entry["reply_timeline"][0]["catalogue_url"], "https://bucklerfamily.estate/catalogue/?id=EV-1002")
 
+    def test_missing_top_level_public_flag_fails_closed(self):
+        part = copy.deepcopy(self.parts)
+        del part[1]["records"][0]["public"]
+        view = db.build_view(self.register, self.index, part, generated_at="2026-11-28T00:00:00Z")
+        email = next(x for x in view["emails"] if x["id"] == "EV-1001")
+        self.assertFalse(email["transcript_public"])
+        self.assertIsNone(email["transcript"])
+
+    def test_draft_held_until_does_not_count_as_confirmed_hold(self):
+        register = copy.deepcopy(self.register)
+        register["entries"][0]["status"] = "drafted, in hive review (held until 2026-11-20)"
+        view = db.build_view(register, self.index, self.parts, generated_at="2026-11-28T00:00:00Z")
+        self.assertEqual(view["counts"]["held"], 0)
+        register["entries"][0]["hold_confirmed"] = True
+        view = db.build_view(register, self.index, self.parts, generated_at="2026-11-28T00:00:00Z")
+        self.assertEqual(view["counts"]["held"], 1)
+
     def test_restricted_or_headers_only_transcripts_are_never_copied(self):
         view = db.build_view(self.register, self.index, self.parts, generated_at="2026-11-28T00:00:00Z")
         reply = view["entries"][0]["reply_timeline"][0]["email"]
