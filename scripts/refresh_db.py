@@ -292,14 +292,26 @@ def refresh(register_path, output_path):
     view = build_view(register, index_doc, part_docs, areas_doc, themes_doc)
     target = pathlib.Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    temp = target.with_suffix(target.suffix + ".tmp")
-    temp.write_text(json.dumps(view, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(target)
+    unchanged = False
+    if target.exists():
+        try:
+            previous = json.loads(target.read_text(encoding="utf-8"))
+            old_compare = dict(previous); new_compare = dict(view)
+            old_compare.pop("generated_at", None); new_compare.pop("generated_at", None)
+            if old_compare == new_compare:
+                view["generated_at"] = previous.get("generated_at") or view["generated_at"]
+                unchanged = True
+        except (OSError, ValueError):
+            unchanged = False
+    if not unchanged:
+        temp = target.with_suffix(target.suffix + ".tmp")
+        temp.write_text(json.dumps(view, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(target)
     print(json.dumps({"output": str(target), "entries": view["counts"]["institutions"],
                       "cached_emails": view["counts"]["cached_emails"],
                       "public_transcripts": view["counts"]["public_transcripts"],
                       "index_updated": view["source"]["index_updated"],
-                      "generated_at": view["generated_at"]}, ensure_ascii=False))
+                      "generated_at": view["generated_at"], "changed": not unchanged}, ensure_ascii=False))
     return view
 
 
