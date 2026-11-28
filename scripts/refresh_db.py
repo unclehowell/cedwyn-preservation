@@ -183,6 +183,21 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
         message_id = str(row[10] or "").lower().removeprefix("gm-")
         if message_id:
             message_to_record[message_id] = rid
+    # Preserve explicit links for newly catalogued emails whose data PR has not merged yet.
+    for entry in register.get("entries", []):
+        first = entry.get("first_request") or {}
+        rid = first.get("email_record_id")
+        if rid and rid not in emails:
+            emails[rid] = {
+                "id": rid, "title": None, "date": first.get("date"), "date_sort": first.get("date"),
+                "direction": "sent", "datetime": first.get("date"), "institutions": [entry.get("institution")],
+                "subject": None, "transcript_status": "central record pending companion email archive update",
+                "transcript": None, "redactions": 0, "attachments_count": 0, "headers_only": False,
+                "transcript_public": False, "catalogue_url": "https://bucklerfamily.estate/catalogue/?id=" + str(rid),
+                "source": "pending central email archive record", "source_record_updated": None,
+                "source_record_revision": None, "source_part": None,
+                "source_message_id": first.get("message_id"),
+            }
 
     entries = []
     for source in register.get("entries", []):
@@ -236,6 +251,7 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
         "source": {
             "repository": "unclehowell/bucklerfamily-estate",
             "branch": "main",
+            "register_updated": register.get("updated"),
             "index_path": "data/core/records/emails/index.json",
             "index_updated": index_doc.get("updated"),
             "index_count": index_doc.get("count"),
