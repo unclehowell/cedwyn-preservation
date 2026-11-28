@@ -98,7 +98,7 @@ def collect_references(register, by_message, by_record):
 
 def safe_email_record(record, source_part=None):
     email = record.get("email") or {}
-    public = bool(record.get("public", True))
+    public = record.get("public") is True
     transcript_public = bool(email.get("transcript_public"))
     headers_only = bool(email.get("headers_only"))
     can_show_body = public and transcript_public and not headers_only
@@ -236,7 +236,7 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
     reply_count = sum(len(x.get("reply_timeline", [])) for x in entries)
     sent_count = sum(1 for x in entries if x.get("status") == "sent")
     draft_count = sum(1 for x in entries if str(x.get("status") or "").startswith("drafted"))
-    held_count = sum(1 for x in entries if "held" in str(x.get("status") or "").lower() and x.get("status") != "sent")
+    held_count = sum(1 for x in entries if x.get("hold_confirmed") is True)
     no_reply_count = sum(1 for x in entries if (x.get("reply") or {}).get("outcome") == "no reply yet")
     fee_count = sum(1 for x in entries for f in ((x.get("reply") or {}).get("fees") or []))
     generated_at = generated_at or utc_now()
