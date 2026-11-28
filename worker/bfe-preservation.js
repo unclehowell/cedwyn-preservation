@@ -20,21 +20,21 @@ async function linkedEmail(recordId, part, url, request, ctx) {
     source = await fetch(CENTRAL + '/' + path, { cf: { cacheTtl: 300, cacheEverything: true } });
   } catch (_) { source = null; }
   if (!source || !source.ok) {
-    if (cached) {
-      const h = new Headers(cached.headers); h.set('x-bfe-preservation-cache', 'stale-fallback');
-      return new Response(request.method === 'HEAD' ? null : cached.body, { status: cached.status, headers: h });
-    }
-    return Response.json({ id: recordId, status: 'unavailable', message: 'Central catalogue email source is temporarily unavailable.' },
-      { status: 503, headers: baseHeaders('application/json; charset=utf-8', false) });
+    // Transcript publication status cannot be revalidated: fail closed, never serve stale body.
+    try { await cache.delete(key); } catch (_) {}
+    return Response.json({ id: recordId, status: 'unavailable', transcript_public: false, message: 'Central catalogue email source is temporarily unavailable; transcript withheld until publication status can be revalidated.' },
+      { status: 503, headers: emailHeaders() });
   }
   let partData;
   try { partData = await source.json(); } catch (_) {
-    return Response.json({ id: recordId, status: 'invalid-source' }, { status: 502, headers: baseHeaders('application/json; charset=utf-8', false) });
+    try { await cache.delete(key); } catch (_) {}
+    return Response.json({ id: recordId, status: 'invalid-source', transcript_public: false }, { status: 502, headers: emailHeaders() });
   }
   const record = (partData.records || []).find(x => x && x.id === recordId);
-  if (!record || !record.public) {
+  if (!record || record.public !== true) {
+    try { await cache.delete(key); } catch (_) {}
     return Response.json({ id: recordId, status: 'not-public', transcript_public: false },
-      { status: 404, headers: baseHeaders('application/json; charset=utf-8', false) });
+      { status: 404, headers: emailHeaders() });
   }
   const email = record.email || {};
   const canShowTranscript = !!email.transcript_public && !email.headers_only && typeof record.transcript === 'string';
@@ -48,7 +48,7 @@ async function linkedEmail(recordId, part, url, request, ctx) {
     headers_only: !!email.headers_only,
     catalogue_url: 'https://bucklerfamily.estate/catalogue/?id=' + encodeURIComponent(record.id)
   };
-  const out = Response.json(safe, { headers: baseHeaders('application/json; charset=utf-8', false) });
+  const out = Response.json(safe, { headers: emailHeaders() });
   try {
     if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, out.clone()));
     else cache.put(key, out.clone());
@@ -67,6 +67,18 @@ const TYPES = {
   webp: 'image/webp',
   txt: 'text/plain; charset=utf-8'
 };
+
+function emailHeaders() {
+  return new Headers({
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+    'referrer-policy': 'strict-origin-when-cross-origin',
+    'x-frame-options': 'DENY',
+    'x-bfe-preservation': VERSION,
+    'x-bfe-preservation-cache': 'revalidated'
+  });
+}
 
 function baseHeaders(type, stale) {
   return new Headers({
