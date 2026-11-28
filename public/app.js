@@ -11,6 +11,8 @@
     type: document.getElementById('type-filter'),
     status: document.getElementById('status-filter'),
     reply: document.getElementById('reply-filter'),
+    dateFrom: document.getElementById('date-from'),
+    dateTo: document.getElementById('date-to'),
     sort: document.getElementById('sort-filter'),
     dialog: document.getElementById('entry-dialog'),
     dialogTitle: document.getElementById('dialog-title'),
@@ -109,6 +111,9 @@
     if (els.status.value === 'held' && sk !== 'held') return false;
     if (els.status.value === 'unknown' && sk !== 'unknown') return false;
     if (els.reply.value && replyOutcome(entry) !== els.reply.value) return false;
+    var rd = requestDate(entry);
+    if (els.dateFrom.value && (rd === 'not yet' || rd < els.dateFrom.value)) return false;
+    if (els.dateTo.value && (rd === 'not yet' || rd > els.dateTo.value)) return false;
     return true;
   }
   function rowMarkup(entry, index) {
@@ -234,12 +239,12 @@
     els.cacheStatus.dataset.state = stale ? 'stale' : 'fresh';
   }
   function bindEvents() {
-    [els.search, els.type, els.status, els.reply, els.sort].forEach(function (el) {
+    [els.search, els.type, els.status, els.reply, els.dateFrom, els.dateTo, els.sort].forEach(function (el) {
       el.addEventListener('input', renderRows);
       el.addEventListener('change', renderRows);
     });
     document.getElementById('clear-filters').addEventListener('click', function () {
-      els.search.value = ''; els.type.value = ''; els.status.value = ''; els.reply.value = ''; els.sort.value = 'date-asc'; renderRows();
+      els.search.value = ''; els.type.value = ''; els.status.value = ''; els.reply.value = ''; els.dateFrom.value = ''; els.dateTo.value = ''; els.sort.value = 'date-asc'; renderRows();
     });
     document.getElementById('dialog-close').addEventListener('click', function () { els.dialog.close(); });
     els.rows.addEventListener('click', function (event) {
