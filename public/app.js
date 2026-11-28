@@ -192,7 +192,7 @@
             var status = card.querySelector('.email-meta');
             if (status) {
               var spans = status.querySelectorAll('span');
-              if (spans.length > 3) spans[3].textContent = data.transcript_status || 'Public-safe transcript';
+              if (spans.length > 4) spans[4].textContent = data.transcript_status || 'Public-safe transcript';
             }
           } else {
             target.textContent = data.message || data.transcript_status || 'Only public metadata is available. Restricted originals and attachments are not shown.';
