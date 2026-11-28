@@ -7,8 +7,7 @@ const CENTRAL = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-est
 async function linkedEmail(recordId, part, url, request, ctx) {
   const cache = caches.default;
   const key = new Request(url.origin + '/__preservation-email-cache/' + encodeURIComponent(recordId), { method: 'GET' });
-  let cached = null;
-  try { cached = await cache.match(key); } catch (_) { cached = null; }
+  // The cache is write-only here: every request must revalidate the central publication flags.
   if (!part) {
     return Response.json({ id: recordId, transcript_public: false, status: 'pending',
       message: 'The central catalogue record is not present in the current email archive snapshot.' },
@@ -17,7 +16,7 @@ async function linkedEmail(recordId, part, url, request, ctx) {
   let source = null;
   try {
     const path = 'emails-' + String(part).padStart(2, '0') + '.json';
-    source = await fetch(CENTRAL + '/' + path, { cf: { cacheTtl: 300, cacheEverything: true } });
+    source = await fetch(CENTRAL + '/' + path, { cf: { cacheTtl: 0, cacheEverything: false } });
   } catch (_) { source = null; }
   if (!source || !source.ok) {
     // Transcript publication status cannot be revalidated: fail closed, never serve stale body.
