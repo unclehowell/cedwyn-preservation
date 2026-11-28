@@ -1,6 +1,6 @@
 {
   "schema": "cedwyn-preservation-db/1.0",
-  "generated_at": "2026-11-28T22:17:00Z",
+  "generated_at": "2026-11-28T23:28:00Z",
   "title": "Register of records preservation notices",
   "subject": "Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth, and land at Llandough and Leckwith",
   "method": "A notice counts as sent only when the outgoing message is on file. The first-request date is the earliest located sent preservation-related request to that named custodian; drafts, acknowledgements, replies, oversight referrals and later follow-ups do not count. A request does not prove the recipient applied or accepted a hold. Each entry preserves its response history and links to the source email record where available.",
@@ -42,7 +42,7 @@
     "institutions": 54,
     "sent": 44,
     "drafted": 10,
-    "held": 1,
+    "held": 0,
     "reply_items": 80,
     "no_reply": 16,
     "fees": 18,
