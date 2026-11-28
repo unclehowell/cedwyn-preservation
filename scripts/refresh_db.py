@@ -96,7 +96,7 @@ def collect_references(register, by_message, by_record):
     return rows, message_ids, record_ids
 
 
-def safe_email_record(record):
+def safe_email_record(record, source_part=None):
     email = record.get("email") or {}
     public = bool(record.get("public", True))
     transcript_public = bool(email.get("transcript_public"))
@@ -122,6 +122,7 @@ def safe_email_record(record):
         "source": "unclehowell/bucklerfamily-estate data/core/records/emails",
         "source_record_updated": record.get("updated"),
         "source_record_revision": record.get("rev"),
+        "source_part": source_part,
     }
 
 
@@ -162,7 +163,7 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
     for rid, row in needed_rows.items():
         rec = central_records.get(rid)
         if rec:
-            safe = safe_email_record(rec)
+            safe = safe_email_record(rec, int(row[8]) if len(row) > 8 and row[8] is not None else None)
         else:
             # An expected record can be in a companion data PR not yet merged.
             safe = {
@@ -176,6 +177,7 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
                 "catalogue_url": "https://bucklerfamily.estate/catalogue/?id=" + str(rid),
                 "source": "central email index; full record pending",
                 "source_record_updated": None, "source_record_revision": None,
+                "source_part": int(row[8]) if len(row) > 8 and row[8] is not None else None,
             }
         emails[rid] = safe
         message_id = str(row[10] or "").lower().removeprefix("gm-")
