@@ -159,7 +159,7 @@ export default {
 
     let path = u.pathname.slice('/preservation/'.length);
     try { path = decodeURIComponent(path); } catch (_) { return new Response('Bad path', { status: 400 }); }
-    if (path.includes('..') || path.includes('\') || path.startsWith('/')) return new Response('Bad path', { status: 400 });
+    if (path.includes('..') || path.includes('\\') || path.startsWith('/')) return new Response('Bad path', { status: 400 });
     if (!path || path.endsWith('/')) path += 'index.html';
     const ext = (path.split('.').pop() || '').toLowerCase();
     if (!TYPES[ext]) return new Response('Not found', { status: 404, headers: baseHeaders('text/plain; charset=utf-8', false) });
