@@ -2,6 +2,60 @@
 // Central catalogue is authoritative; public/_db/view.json is this webapp's refreshable cache.
 const VERSION = '1.1.0';
 const RAW = 'https://raw.githubusercontent.com/unclehowell/cedwyn-preservation/main/public';
+const CENTRAL = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails';
+
+async function linkedEmail(recordId, part, url, request, ctx) {
+  const cache = caches.default;
+  const key = new Request(url.origin + '/__preservation-email-cache/' + encodeURIComponent(recordId), { method: 'GET' });
+  let cached = null;
+  try { cached = await cache.match(key); } catch (_) { cached = null; }
+  if (!part) {
+    return Response.json({ id: recordId, transcript_public: false, status: 'pending',
+      message: 'The central catalogue record is not present in the current email archive snapshot.' },
+      { status: 200, headers: baseHeaders('application/json; charset=utf-8', false) });
+  }
+  let source = null;
+  try {
+    const path = 'emails-' + String(part).padStart(2, '0') + '.json';
+    source = await fetch(CENTRAL + '/' + path, { cf: { cacheTtl: 300, cacheEverything: true } });
+  } catch (_) { source = null; }
+  if (!source || !source.ok) {
+    if (cached) {
+      const h = new Headers(cached.headers); h.set('x-bfe-preservation-cache', 'stale-fallback');
+      return new Response(request.method === 'HEAD' ? null : cached.body, { status: cached.status, headers: h });
+    }
+    return Response.json({ id: recordId, status: 'unavailable', message: 'Central catalogue email source is temporarily unavailable.' },
+      { status: 503, headers: baseHeaders('application/json; charset=utf-8', false) });
+  }
+  let partData;
+  try { partData = await source.json(); } catch (_) {
+    return Response.json({ id: recordId, status: 'invalid-source' }, { status: 502, headers: baseHeaders('application/json; charset=utf-8', false) });
+  }
+  const record = (partData.records || []).find(x => x && x.id === recordId);
+  if (!record || !record.public) {
+    return Response.json({ id: recordId, status: 'not-public', transcript_public: false },
+      { status: 404, headers: baseHeaders('application/json; charset=utf-8', false) });
+  }
+  const email = record.email || {};
+  const canShowTranscript = !!email.transcript_public && !email.headers_only && typeof record.transcript === 'string';
+  const safe = {
+    id: record.id, title: record.title, date: (record.date || {}).display || null,
+    direction: email.direction || null, datetime: email.datetime || null,
+    institutions: (email.institutions || []).map(x => x && x.name).filter(Boolean),
+    subject: email.subject || null, transcript_status: record.transcript_status || null,
+    transcript_public: canShowTranscript, transcript: canShowTranscript ? record.transcript : null,
+    redactions: Number(email.redactions || 0), attachments_count: Number(email.attachments || 0),
+    headers_only: !!email.headers_only,
+    catalogue_url: 'https://bucklerfamily.estate/catalogue/?id=' + encodeURIComponent(record.id)
+  };
+  const out = Response.json(safe, { headers: baseHeaders('application/json; charset=utf-8', false) });
+  try {
+    if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, out.clone()));
+    else cache.put(key, out.clone());
+  } catch (_) {}
+  return request.method === 'HEAD' ? new Response(null, { status: 200, headers: out.headers }) : out;
+}
+
 const TYPES = {
   html: 'text/html; charset=utf-8',
   css: 'text/css; charset=utf-8',
@@ -70,6 +124,19 @@ export default {
     if (u.pathname.startsWith('/preservation/api/')) {
       const origin = req.headers.get('origin');
       if (origin && origin !== u.origin) return new Response('Cross-origin access is not enabled', { status: 403 });
+      if (u.pathname === '/preservation/api/email' || u.pathname.startsWith('/preservation/api/email/')) {
+        const match = /^\\/preservation\\/api\\/email\\/(EV-[A-Z0-9-]+)$/.exec(u.pathname);
+        if (!match) return new Response('Not found', { status: 404 });
+        const id = match[1];
+        const dbResponse = await loadFile('_db/view.json', u, new Request(u.toString(), { method: 'GET', headers: req.headers }), ctx);
+        if (!dbResponse.ok) return dbResponse;
+        let db;
+        try { db = await dbResponse.json(); } catch (_) { return new Response('Register cache is invalid', { status: 503 }); }
+        const metadata = (db.emails || []).find(x => x && x.id === id);
+        if (!metadata) return Response.json({ id, status: 'not-linked', transcript_public: false },
+          { status: 404, headers: baseHeaders('application/json; charset=utf-8', false) });
+        return linkedEmail(id, metadata.source_part, u, req, ctx);
+      }
       if (u.pathname === '/preservation/api/register' || u.pathname === '/preservation/api/health') {
         const result = await loadFile('_db/view.json', u, req, ctx);
         if (u.pathname.endsWith('/health') && result.status === 200 && req.method !== 'HEAD') {
