@@ -62,10 +62,28 @@
   function navMarkup(nav) {
     if (!nav) return '<span class="slot-position">Webapp position unavailable</span>';
     var html = '';
-    if (nav.previous && nav.previous.path) html += '<a href="' + esc(nav.previous.path) + '" aria-label="Previous webapp">‹</a>';
+    if (nav.previous && nav.previous.path) html += '<a href="' + esc(nav.previous.path) + '" aria-label="Previous webapp' + (nav.previous.title ? ': ' + esc(nav.previous.title) : '') + '">‹</a>';
     html += '<span class="slot-position">' + esc(nav.label || (nav.slot + ' of ' + (nav.total || 59))) + ' · Preservation Register</span>';
-    if (nav.next && nav.next.path) html += '<a href="' + esc(nav.next.path) + '" aria-label="Next webapp">›</a>';
+    if (nav.next && nav.next.path) html += '<a href="' + esc(nav.next.path) + '" aria-label="Next webapp' + (nav.next.title ? ': ' + esc(nav.next.title) : '') + '">›</a>';
     return html;
+  }
+  function updateSlotNavigation(navDoc) {
+    var items = navDoc && Array.isArray(navDoc.nav) ? navDoc.nav.slice() : [];
+    if (!items.length) return;
+    items.sort(function (a, b) { return Number(a.slot || 999) - Number(b.slot || 999); });
+    var current = items.filter(function (x) { return x.path === '/preservation/' || x.id === 'preservation'; })[0];
+    if (!current) return;
+    var total = items.length >= 59 ? items.length : 59;
+    var slot = Number(current.slot || 56);
+    var previousSlot = slot > 1 ? slot - 1 : total;
+    var nextSlot = slot < total ? slot + 1 : 1;
+    function linkAt(n) {
+      var item = items.filter(function (x) { return Number(x.slot) === n; })[0];
+      if (!item) return null;
+      return {title: item.title || item.id || '', path: item.path || item.href || null};
+    }
+    var nav = {slot:slot,total:total,label:slot + ' of ' + total,previous:linkAt(previousSlot),next:linkAt(nextSlot)};
+    els.slotNav.innerHTML = navMarkup(nav);
   }
   function renderSummary() {
     var c = db.counts || {};
@@ -234,6 +252,10 @@
     renderSummary();
     renderRows();
     els.slotNav.innerHTML = navMarkup(db.nav);
+    fetch('/areas.json', {headers:{'accept':'application/json'}, cache:'no-store'}).then(function (r) {
+      if (!r.ok) throw new Error('Navigation registry ' + r.status);
+      return r.json();
+    }).then(updateSlotNavigation).catch(function () {});
     setCacheStatus(db, stale);
     document.getElementById('register-updated').textContent = (db.source && db.source.register_updated) || 'See register metadata';
     document.getElementById('source-updated').textContent = (db.source && db.source.index_updated) || 'Not yet imported';
