@@ -1,6 +1,9 @@
 // bfe-preservation 1.1.0 — static app shell plus app-owned cached read-model API.
 // Central catalogue is authoritative; public/_db/view.json is this webapp's refreshable cache.
-const VERSION = '1.1.0';
+// 1.1.1 (Claude seat, Cedwyn flywheel 3 Dec 2026): the two lines marked SLOTNAV stamp the "56 of 59" carousel bar
+// that the estate build stamps into every other slot page. Deploy as an ES module Worker with slotnav.mjs alongside.
+import { withSlotNav } from './slotnav.mjs'; // SLOTNAV
+const VERSION = '1.1.1';
 const RAW = 'https://raw.githubusercontent.com/unclehowell/cedwyn-preservation/main/public';
 const CENTRAL = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails';
 
@@ -174,6 +177,7 @@ export default {
     if (!path || path.endsWith('/')) path += 'index.html';
     const ext = (path.split('.').pop() || '').toLowerCase();
     if (!TYPES[ext]) return new Response('Not found', { status: 404, headers: baseHeaders('text/plain; charset=utf-8', false) });
-    return loadFile(path, u, req, ctx);
+    const page = await loadFile(path, u, req, ctx);
+    return (req.method === 'GET' && path === 'index.html') ? withSlotNav(page, 'preservation', req) : page; // SLOTNAV
   }
 };
