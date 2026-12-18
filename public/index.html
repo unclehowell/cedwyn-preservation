@@ -6,130 +6,23 @@
   <meta name="theme-color" content="#f7f6f2">
   <meta name="app-version" content="1.3.0">
   <title>Records Preservation Register · Great House Farm / Tŷ Mawr</title>
-  <meta name="description" content="A searchable, evidence-linked register of record preservation notices, first-request dates and replies concerning Great House Farm / Tŷ Mawr.">
+  <meta name="description" content="Records Preservation Register status dashboard for Great House Farm / Tŷ Mawr.">
   <script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.30"></script>
   <link rel="stylesheet" href="app.css?v=1.3.0">
-  <link rel="alternate" type="application/json" href="register.json" title="Hand-maintained preservation register">
-  <link rel="alternate" type="application/json" href="_db/view.json" title="Cached preservation register read model">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to register</a>
-  <header class="site-head">
-    <div class="masthead">
-      <div class="eyebrow">BucklerFamily.Estate · Cedwyn research</div>
-      <h1>Records Preservation Register</h1>
-      <p class="lede">Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth, and the associated Llandough and Leckwith records landscape.</p>
-      <div class="head-meta">
-        <span id="cache-status" class="cache-status" role="status">Loading cached register…</span>
-        <nav id="slot-nav" class="slot-nav" aria-label="Webapp selector"><span class="slot-position">Loading webapp position…</span></nav>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="intro">
-      <div>
-        <h2>Preservation coverage</h2>
-        <p>Accepted means an explicit agreement / named hold only. Note-only and general assurances are shown separately and are not accepted. Categories sum to the custodian total.</p>
-      </div>
-      <a class="machine-link" href="_db/view.json">Open app database</a>
-    </section>
-
-    <section id="summary" class="summary-grid" aria-label="Register summary" aria-live="polite">
-      <div class="summary-card"><span class="summary-value">—</span><span class="summary-label">Institutions</span></div>
-    </section>
-
-    <section class="filters" aria-label="Filter register">
-      <label class="search-field">
-        <span>Search institutions and replies</span>
-        <input id="search" type="search" placeholder="Institution, record reference, reply, subject…" autocomplete="off">
-      </label>
-      <label>
-        <span>Custodian type</span>
-        <select id="type-filter">
-          <option value="">All custodians</option>
-          <option value="public">Public body</option>
-          <option value="private">Private body</option>
-        </select>
-      </label>
-      <label>
-        <span>Request status</span>
-        <select id="status-filter">
-          <option value="">All request statuses</option>
-          <option value="sent">Sent</option>
-          <option value="drafted">Draft only / in review</option>
-          <option value="held">Held</option>
-          <option value="unknown">Unknown / unverified</option>
-        </select>
-      </label>
-      <label>
-        <span>First request from</span>
-        <input id="date-from" type="date" aria-label="First request from date">
-      </label>
-      <label>
-        <span>First request to</span>
-        <input id="date-to" type="date" aria-label="First request to date">
-      </label>
-      <label>
-        <span>Reply status</span>
-        <select id="reply-filter">
-          <option value="">All reply outcomes</option>
-          <option value="rejected / refused">Refused / not held</option>
-          <option value="answered, no refusal on file">Answered</option>
-          <option value="fee quoted, not paid">Fee quoted</option>
-          <option value="no reply yet">No reply yet</option>
-        </select>
-      </label>
-      <label>
-        <span>Order by</span>
-        <select id="sort-filter">
-          <option value="date-asc">First request · earliest</option>
-          <option value="date-desc">First request · latest</option>
-          <option value="name">Institution · A–Z</option>
-        </select>
-      </label>
-      <button id="clear-filters" class="quiet-button" type="button">Clear filters</button>
-    </section>
-
-    <section class="results-head">
-      <h2>Custodians</h2>
-      <p id="result-count" aria-live="polite">Loading entries…</p>
-    </section>
-    <div class="table-wrap">
-      <table class="register-table">
-        <thead>
-          <tr>
-            <th scope="col">Custodian</th>
-            <th scope="col">First request</th>
-            <th scope="col">Request status</th>
-            <th scope="col">Reply outcome</th>
-            <th scope="col">Channel</th>
-            <th scope="col"><span class="visually-hidden">Details</span></th>
-          </tr>
-        </thead>
-        <tbody id="entry-rows">
-          <tr><td colspan="6" class="loading-cell">Loading register records…</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="footnote">The app database is a refreshable read-model cache of linked, public-safe email records from the central Cedwyn catalogue. Hand-maintained custodian status and reply history remain in the separate register source file. A missing central email match is shown as pending or unverified, not treated as proof that no request was sent.</p>
-  </main>
-
-  <dialog id="entry-dialog" class="entry-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-head">
-      <div>
-        <div class="eyebrow">Custodian record</div>
-        <h2 id="dialog-title">Institution</h2>
-      </div>
-      <button id="dialog-close" class="close-button" type="button" aria-label="Close details">Close</button>
-    </div>
-    <div id="dialog-content" class="dialog-content"></div>
+<body class="prx-page">
+  <a class="prx-skip" href="#prx">Skip to dashboard</a>
+  <header class="prx-shellhead" aria-hidden="true"><h2>Records Preservation Register</h2></header>
+<main id="prx" class="prx" aria-label="Preservation Register">
+  <h1 class="prx-sr">Preservation Register</h1>
+  <div id="prx-status" class="prx-status" role="status" hidden>Loading status</div>
+  <div id="prx-charts" class="prx-charts" hidden></div>
+  <dialog id="prx-dialog" class="prx-dialog" aria-labelledby="prx-detail-title">
+    <header class="prx-dialog-head"><h2 id="prx-detail-title" class="ghf-keep-case"></h2><form method="dialog"><button class="prx-close" type="submit" autofocus>Close</button></form></header>
+    <div id="prx-detail" class="prx-detail"></div>
   </dialog>
-
-  <footer class="site-foot">
-    <p>Register data last edited: <span id="register-updated">—</span> · Central email index: <span id="source-updated">—</span></p>
-    <p><a href="register.json">Hand-maintained register JSON</a> · <a href="_db/view.json">App-owned cached database JSON</a> · <a href="https://bucklerfamily.estate/catalogue/">Central catalogue</a></p>
-  </footer>
+  <noscript><p class="prx-status">Dashboard requires JavaScript.</p></noscript>
+</main>
   <script src="app.js?v=1.3.0" defer></script>
 </body>
 </html>
