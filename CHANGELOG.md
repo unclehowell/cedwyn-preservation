@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — 2026-12-18
+
+- Dashboard shows all preservation response categories reconciling to 54 custodians: Accepted — named hold 0; Note-only/general assurance 3 (NLW 1974 HTV clips case-file note only, Glamorgan designation, ADS general position — none accepted); Refused/will not confirm 9; Not held/destroyed 12; Answered, no hold stated 7; Fee quoted 1 (ITV, no agreement); No reply 12; Draft only 10. As-of date visible.
+- Mobile portrait: gauges fill the full viewport height, not crammed in the top half.
+
 ## 1.1.0 — 2026-11-28
 
 ### Added

@@ -1,7 +1,7 @@
 {
   "title": "Register of records preservation notices",
   "subject": "Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth, and land at Llandough and Leckwith",
-  "updated": "2026-11-28T22:15Z",
+  "updated": "2026-12-18T18:00Z",
   "method": "A notice counts as sent only when the outgoing message is on file. The first-request date is the earliest located sent preservation-related request to that named custodian; drafts, acknowledgements, replies, oversight referrals and later follow-ups do not count. A request does not prove the recipient applied or accepted a hold. Each entry preserves its response history and links to the source email record where available.",
   "statuses": [
     "sent",
@@ -139,7 +139,9 @@
         "category": "preservation consideration",
         "verified": true,
         "note": "Earliest located preservation-related request to Cadw. It asks for preservation consideration; it is not proof of a formal hold or acceptance."
-      }
+      },
+      "preservation_category": "not-held-destroyed",
+      "preservation_note": "1988 listing file destroyed, no transfer record."
     },
     {
       "institution": "Glamorgan Archives",
@@ -246,7 +248,9 @@
           }
         ],
         "latest_rejection": "2026-07-24"
-      }
+      },
+      "preservation_category": "note-only",
+      "preservation_note": "Material designated suitable for permanent preservation and would not be destroyed, but no case flag / named hold. Not accepted."
     },
     {
       "institution": "Heneb (formerly GGAT)",
@@ -426,7 +430,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-04"
-      }
+      },
+      "preservation_category": "refused",
+      "preservation_note": "Refused engagement/search; no hold."
     },
     {
       "institution": "Archaeology Data Service",
@@ -440,7 +446,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "preservation_category": "note-only",
+      "preservation_note": "General preserved-in-perpetuity position; no named case hold. Not accepted."
     },
     {
       "institution": "BP plc archive (BP Properties Ltd)",
@@ -647,7 +655,9 @@
             "record": "https://bucklerfamily.estate/catalogue/?id=EV-1635"
           }
         ]
-      }
+      },
+      "preservation_category": "fee-quoted",
+      "preservation_note": "ITV archive moved to National Library of Wales (2012); Cat DV is the only reference stated Dec 2026. No preservation agreement with ITV. 1974 HTV clips are held at NLW, note-only there — not an accepted hold."
     },
     {
       "institution": "Linklaters LLP",
@@ -733,7 +743,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-05"
-      }
+      },
+      "preservation_category": "note-only",
+      "preservation_note": "1974 HTV Report Wales clips (CAN 2775 item 4; CAN 2904 item 8) exist at NLW Screen and Sound Archive. Position checked Dec 2026: case-file note only, no catalogue/system flag and no named hold date. Not accepted."
     },
     {
       "institution": "PEDW (planning appeals)",
@@ -996,7 +1008,9 @@
             "record": "https://bucklerfamily.estate/catalogue/?id=EV-1641"
           }
         ]
-      }
+      },
+      "preservation_category": "not-held-destroyed",
+      "preservation_note": "Mountjoy Ltd and Western Ground Rents paper/microfiche files destroyed (WGR Oct 2022; Mountjoy Jul 2024–Jul 2025), not transferred to The National Archives."
     },
     {
       "institution": "BP Legal (bplegal.co.uk)",
@@ -1018,7 +1032,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-10-23"
-      }
+      },
+      "preservation_category": "refused",
+      "preservation_note": "Will not confirm a preservation hold."
     },
     {
       "institution": "Ministry of Defence (Army Secretariat)",
@@ -1381,7 +1397,7 @@
   },
   "audit": {
     "status": "first-pass reconciliation",
-    "as_of": "2026-11-28",
+    "as_of": "2026-12-18",
     "source_email_archive": "unclehowell/bucklerfamily-estate data/core/records/emails/index.json",
     "source_archive_snapshot": "2026-11-14",
     "notes": [
@@ -1391,7 +1407,50 @@
       "The 15 May BP notice mentioned in EV-1105 has not been located in the connected Sent mailbox and is not assigned as a verified date.",
       "Heneb's direct notice is 28 September EV-1516. The 29 May register cross-reference to EV-1071 is not supported by the indexed recipients and is not treated as verified.",
       "Ten draft-only institutions remain drafts; no draft is counted as a sent notice.",
-      "This register preserves replies across all requests, not only replies to the preservation notice. It is not a legal assertion that a recipient has accepted a hold."
+      "This register preserves replies across all requests, not only replies to the preservation notice. It is not a legal assertion that a recipient has accepted a hold.",
+      "18 Dec 2026: dashboard categories reconciled to 54 custodians. Accepted means explicit agreement / named hold only (0). Note-only/general assurance (NLW 1974 HTV clips case-file note, Glamorgan permanent-preservation designation, ADS general position) is not accepted."
     ]
-  }
+  },
+  "preservation_categories": [
+    {
+      "id": "accepted",
+      "label": "Accepted — named hold",
+      "definition": "Explicit agreement to preserve: named officer, date, systems/scope."
+    },
+    {
+      "id": "note-only",
+      "label": "Note-only / general assurance",
+      "definition": "Case-file note, no-intention statement or general designation; no system flag or named hold. Not accepted."
+    },
+    {
+      "id": "refused",
+      "label": "Refused / will not confirm",
+      "definition": "Declined to preserve, will not confirm a hold, or refusal on file."
+    },
+    {
+      "id": "not-held-destroyed",
+      "label": "Not held / destroyed",
+      "definition": "Not-held or exemption outcome, or records destroyed/exhausted."
+    },
+    {
+      "id": "answered",
+      "label": "Answered, no hold stated",
+      "definition": "Reply on file, no refusal, no hold stated."
+    },
+    {
+      "id": "fee-quoted",
+      "label": "Fee quoted, not paid",
+      "definition": "Fee quoted; no hold agreed."
+    },
+    {
+      "id": "no-reply",
+      "label": "No reply",
+      "definition": "Notice sent, no reply yet."
+    },
+    {
+      "id": "draft-only",
+      "label": "Draft only",
+      "definition": "Preservation notice drafted, not sent."
+    }
+  ]
 }

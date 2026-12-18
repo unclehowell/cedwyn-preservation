@@ -87,14 +87,39 @@
     var nav = {slot:slot,total:total,label:slot + ' of ' + total,previous:linkAt(previousSlot),next:linkAt(nextSlot)};
     els.slotNav.innerHTML = navMarkup(nav);
   }
+  var CATEGORIES = [
+    ['accepted','Accepted — named hold'],['note-only','Note-only / general assurance'],
+    ['refused','Refused / will not confirm'],['not-held-destroyed','Not held / destroyed'],
+    ['answered','Answered, no hold stated'],['fee-quoted','Fee quoted, not paid'],
+    ['no-reply','No reply'],['draft-only','Draft only']
+  ];
+  function preservationCategory(entry) {
+    if (entry.hold_confirmed === true) return 'accepted';
+    if (entry.preservation_category) return entry.preservation_category;
+    if (String(entry.status || '').indexOf('draft') >= 0) return 'draft-only';
+    var outcome = replyOutcome(entry);
+    if (outcome === 'no reply yet') return 'no-reply';
+    if (outcome === 'fee quoted, not paid') return 'fee-quoted';
+    if (outcome === 'answered, no refusal on file') return 'answered';
+    var kinds = ((entry.reply && entry.reply.rejections) || []).map(function (x) { return x.kind; });
+    if (kinds.some(function (k) { return k === 'declined to preserve' || k === 'refused' || k === 'FOI/EIR does not apply'; })) return 'refused';
+    return 'not-held-destroyed';
+  }
+  function categoryLabel(id) {
+    var hit = CATEGORIES.filter(function (x) { return x[0] === id; })[0];
+    return hit ? hit[1] : id;
+  }
   function renderSummary() {
-    var c = db.counts || {};
-    var items = [
-      ['institutions','Institutions'],['sent','Sent notices'],['drafted','Draft only'],
-      ['held','Held'],['reply_items','Reply records'],['no_reply','Awaiting reply']
-    ];
-    els.summary.innerHTML = items.map(function (x) {
-      return '<div class="summary-card"><span class="summary-value">' + esc(c[x[0]] || 0) + '</span><span class="summary-label">' + esc(x[1]) + '</span></div>';
+    var entries = db.entries || [];
+    var counts = {};
+    CATEGORIES.forEach(function (x) { counts[x[0]] = 0; });
+    entries.forEach(function (e) { counts[preservationCategory(e)]++; });
+    var sent = entries.filter(function (e) { return e.status === 'sent'; }).length;
+    var asOf = (db.audit && db.audit.as_of) || (db.source && db.source.register_updated) || '';
+    var head = '<div class="summary-card summary-total"><span class="summary-value">' + entries.length + '</span><span class="summary-label">Custodians · ' + sent + ' sent</span>' +
+      (asOf ? '<span class="summary-asof">As of ' + esc(dateLabel(asOf)) + '</span>' : '') + '</div>';
+    els.summary.innerHTML = head + CATEGORIES.map(function (x) {
+      return '<div class="summary-card cat-' + x[0] + '"><span class="summary-value">' + counts[x[0]] + '</span><span class="summary-label">' + esc(x[1]) + '</span></div>';
     }).join('');
   }
   function searchable(entry) {
@@ -125,7 +150,7 @@
       '<td data-label="Custodian"><span class="custodian-name">' + esc(entry.institution) + '</span><span class="custodian-type">' + (entry.type === 'public' ? 'Public body' : 'Private body') + (entry.foi_bound ? ' · FOI/EIR' : '') + '</span></td>' +
       '<td data-label="First request">' + dateHtml + note + '</td>' +
       '<td data-label="Request status">' + pill(entry.status, statusKind(entry)) + '</td>' +
-      '<td data-label="Reply outcome">' + pill(replyOutcome(entry), replyKind(replyOutcome(entry))) + '</td>' +
+      '<td data-label="Reply outcome">' + pill(categoryLabel(preservationCategory(entry)), preservationCategory(entry)) + '</td>' +
       '<td data-label="Channel">' + esc(entry.channel || 'Not recorded') + '</td>' +
       '<td data-label="Details"><button class="open-button" type="button" data-open="' + index + '">View details</button></td>' +
       '</tr>';
@@ -216,6 +241,7 @@
       ['First request', dateLabel(requestDate(entry))],
       ['Channel', entry.channel || 'Not recorded'],
       ['Current status', entry.status || 'Unknown'],
+      ['Preservation category', categoryLabel(preservationCategory(entry))],
       ['Latest reply outcome', replyOutcome(entry)],
       ['Sent email reference', refs],
       ['First-request catalogue ID', reqId || 'Not linked']
@@ -227,6 +253,7 @@
       html += '<section class="detail-section"><h3>Notice reference currently recorded</h3>' + emailCard(entry.notice_email, entry.notice_email_record_id, 'Register notice email') + '</section>';
     }
     html += '<section class="detail-section"><h3>Reply and response chronology</h3>' + replyTimeline(entry) + '</section>';
+    if (entry.preservation_note) html += '<section class="detail-section"><h3>Preservation position</h3><p>' + esc(entry.preservation_note) + '</p></section>';
     if (entry.note) html += '<section class="detail-section"><h3>Register note</h3><p>' + esc(entry.note) + '</p></section>';
     html += '<section class="detail-section"><p class="small-note">A preservation request is not confirmation that the institution applied or accepted a hold. Drafts and replies are not counted as sent notices. Cached messages are public-safe copies; restricted originals and attachments are not exposed here.</p></section>';
     els.dialogContent.innerHTML = html;
