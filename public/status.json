@@ -1,0 +1,878 @@
+{
+  "schema": "preservation-status-v1",
+  "generated_at": "2026-12-27",
+  "counts": {
+    "institutions": 54,
+    "sent": 44,
+    "drafted": 10,
+    "held": 0,
+    "reply_items": 80,
+    "no_reply": 15
+  },
+  "entries": [
+    {
+      "institution": "Amgueddfa Cymru – Museum Wales",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-05-29",
+      "first_request": {
+        "date": "2026-05-29"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Cadw (Welsh Government)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-05-17",
+      "first_request": {
+        "date": "2026-05-17"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": "1988 listing file destroyed, no transfer record."
+    },
+    {
+      "institution": "Glamorgan Archives",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-05-29",
+      "first_request": {
+        "date": "2026-05-29"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "note-only",
+      "note": "Material designated suitable for permanent preservation and would not be destroyed, but no case flag / named hold. Not accepted."
+    },
+    {
+      "institution": "Heneb (formerly GGAT)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "Vale of Glamorgan Council",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-05-29",
+      "first_request": {
+        "date": "2026-05-29"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "partial",
+      "note": "Partial hold only: on 16 Dec 2026 the council confirmed previous/historic requests handled by that team had not been deleted or destroyed. The planning file and wider scope are not confirmed, and no named officer or hold date was given. Not a full hold."
+    },
+    {
+      "institution": "Audit Wales",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-07-21",
+      "first_request": {
+        "date": "2026-07-21"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Information Commissioner's Office",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-07-21",
+      "first_request": {
+        "date": "2026-07-21"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "SFO",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-07-21",
+      "first_request": {
+        "date": "2026-07-21"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "Treescene (Forest of Cardiff related party)",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-17",
+      "first_request": {
+        "date": "2026-09-17"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Persimmon Homes (successor to Ideal Homes)",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-27",
+      "first_request": {
+        "date": "2026-09-27"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": "Refused engagement/search; no hold."
+    },
+    {
+      "institution": "Archaeology Data Service",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "note-only",
+      "note": "General preserved-in-perpetuity position; no named case hold. Not accepted."
+    },
+    {
+      "institution": "BP plc archive (BP Properties Ltd)",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "Blake Morgan LLP",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Cardiff Council (FOI / property)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Cardiff County Court / HMCTS Cardiff",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Church in Wales",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Cotswold Archaeology",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "Darwin Gray LLP",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Falcon Chambers / Landmark Chambers",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "HM Land Registry",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-06-03",
+      "first_request": {
+        "date": "2026-06-03"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "ITV Wales",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "fee quoted, not paid"
+      },
+      "category": "fee-quoted",
+      "note": "ITV archive moved to National Library of Wales (2012); Cat DV is the only reference stated Dec 2026. No preservation agreement with ITV. 1974 HTV clips are held at NLW, note-only there — not an accepted hold."
+    },
+    {
+      "institution": "Linklaters LLP",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Ministry of Justice disclosure team",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Modern Records Centre, Warwick",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "National Library of Wales",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "note-only",
+      "note": "1974 HTV Report Wales clips (CAN 2775 item 4; CAN 2904 item 8) exist at NLW Screen and Sound Archive. Position checked Dec 2026: case-file note only, no catalogue/system flag and no named hold date. Not accepted."
+    },
+    {
+      "institution": "PEDW (planning appeals)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Parliamentary Archives / House of Lords",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "RCAHMW (Coflein / NMRW)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "Senedd committee",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "South Wales Police",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-06-07",
+      "first_request": {
+        "date": "2026-06-07"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "The National Archives",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": null
+    },
+    {
+      "institution": "Wales Office (UK Government)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-08-29",
+      "first_request": {
+        "date": "2026-08-29"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Welsh Government",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-28",
+      "first_request": {
+        "date": "2026-09-28"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "Crown Prosecution Service",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-09-30",
+      "first_request": {
+        "date": "2026-09-30"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "Companies House",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-10-10",
+      "first_request": {
+        "date": "2026-10-10"
+      },
+      "reply": {
+        "outcome": "fee quoted, not paid"
+      },
+      "category": "not-held-destroyed",
+      "note": "Mountjoy Ltd and Western Ground Rents paper/microfiche files destroyed (WGR Oct 2022; Mountjoy Jul 2024–Jul 2025), not transferred to The National Archives."
+    },
+    {
+      "institution": "BP Legal (bplegal.co.uk)",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-10-16",
+      "first_request": {
+        "date": "2026-10-16"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "refused",
+      "note": "Will not confirm a preservation hold."
+    },
+    {
+      "institution": "Ministry of Defence (Army Secretariat)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-10-16",
+      "first_request": {
+        "date": "2026-10-16"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "RICS",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-10-16",
+      "first_request": {
+        "date": "2026-10-16"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Capital Law",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-10-29",
+      "first_request": {
+        "date": "2026-10-29"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "answered",
+      "note": null
+    },
+    {
+      "institution": "Loosemores",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-05-26",
+      "first_request": {
+        "date": "2026-05-26"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Government Legal Department (Bona Vacantia)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-10-31",
+      "first_request": {
+        "date": "2026-10-31"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "partial",
+      "note": "Partial hold only: Mountjoy files BV21111179/1 and /2 are preserved for the time being. How long they will be kept after correspondence ends is not confirmed. Not a full hold."
+    },
+    {
+      "institution": "Hugh James",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-10-31",
+      "first_request": {
+        "date": "2026-10-31"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    },
+    {
+      "institution": "Mount Stuart (Bute archive)",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-10-31",
+      "first_request": {
+        "date": "2026-10-31"
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "not-held-destroyed",
+      "note": null
+    },
+    {
+      "institution": "Charity Commission for England and Wales",
+      "type": "public",
+      "status": "drafted",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Court of Appeal (Civil Division), Civil Appeals Office",
+      "type": "public",
+      "status": "drafted",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Cushman & Wakefield Debenham Tie Leung Ltd (successor to Debenham Tewson & Chinnocks / DTZ)",
+      "type": "private",
+      "status": "drafted",
+      "channel": "post",
+      "foi_bound": false,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Forest of Cardiff (charity 1002867, company 02591796)",
+      "type": "private",
+      "status": "drafted",
+      "channel": "post",
+      "foi_bound": false,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Historic England",
+      "type": "public",
+      "status": "drafted",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Information Commissioner's Office",
+      "type": "public",
+      "status": "drafted (paused)",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Natural Resources Wales",
+      "type": "public",
+      "status": "drafted",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Public Services Ombudsman for Wales",
+      "type": "public",
+      "status": "drafted",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "The Wildlife Trust of South and West Wales",
+      "type": "private",
+      "status": "drafted",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "Valuation Office Agency",
+      "type": "public",
+      "status": "drafted",
+      "channel": "gov.uk contact form",
+      "foi_bound": true,
+      "notice_date": null,
+      "first_request": {
+        "date": null
+      },
+      "reply": {
+        "outcome": "rejected / refused"
+      },
+      "category": "draft-only",
+      "note": null
+    },
+    {
+      "institution": "BP corporate / BP Properties",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-06-07",
+      "first_request": {
+        "date": "2026-06-07"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": null
+    }
+  ]
+}
