@@ -1,0 +1,10 @@
+{
+  "schema": "cedwyn-slice/1.0",
+  "webapp": "preservation",
+  "source_db": "kissed_frogs",
+  "record_status": "kissed-frogs-quarantine",
+  "generated_at": "2026-12-29",
+  "dual_db_flag": "off",
+  "entries": [],
+  "note": "Backfill beside catalogue slice; empty until cited records migrate to quarantine. Existing catalogue slice untouched; rollback is flag-off."
+}

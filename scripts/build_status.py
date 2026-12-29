@@ -32,7 +32,9 @@ def build(register):
                "category": e["category"], "note": e.get("note")}
         entries.append(row)
         manifest.append({"institution": e["institution"], "category": e["category"],
-                         "sha256": fingerprint(e)})
+                         "sha256": fingerprint(e), "fingerprint": fingerprint(e),
+                         "source_db": "catalogue", "record_status": "catalogue",
+                         "migrated_from": None, "migrated_at": None})
     counts = {"institutions": len(entries),
               "sent": sum(1 for r in entries if r["status"] == "sent"),
               "drafted": sum(1 for r in entries if r["status"].startswith("drafted")),
@@ -50,6 +52,9 @@ def build(register):
                     "generated_at": generated, "source": "public/register.json",
                     "source_sha256": fingerprint(register),
                     "central_catalogue": "unclehowell/bucklerfamily-estate data/core/records/emails",
+                    "dual_db": {"flag": "off", "catalogue_slice": "public/_db/view.json",
+                                "kissed_frogs_slice": "public/_db/slice.kissed-frogs.json",
+                                "rule": "status explicit, never silently mixed; catalogue wins on duplicate ID; fingerprint mismatch halts flip"},
                     "email_slice": "public/_db/view.json (scripts/refresh_db.py)",
                     "entries": manifest}
     return status_doc, manifest_doc

@@ -5,277 +5,553 @@
   "source": "public/register.json",
   "source_sha256": "895f14c7f53cabc7c4d5628b8f45c9d913a7b82c28f505c095e1a51529bc8fd7",
   "central_catalogue": "unclehowell/bucklerfamily-estate data/core/records/emails",
+  "dual_db": {
+    "flag": "off",
+    "catalogue_slice": "public/_db/view.json",
+    "kissed_frogs_slice": "public/_db/slice.kissed-frogs.json",
+    "rule": "status explicit, never silently mixed; catalogue wins on duplicate ID; fingerprint mismatch halts flip"
+  },
   "email_slice": "public/_db/view.json (scripts/refresh_db.py)",
   "entries": [
     {
       "institution": "Amgueddfa Cymru – Museum Wales",
       "category": "not-held-destroyed",
-      "sha256": "5937a3b241ccd33a8b47ec26b26730e129dd57b67de43616a6c0ec1fda570e0a"
+      "sha256": "5937a3b241ccd33a8b47ec26b26730e129dd57b67de43616a6c0ec1fda570e0a",
+      "fingerprint": "5937a3b241ccd33a8b47ec26b26730e129dd57b67de43616a6c0ec1fda570e0a",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Cadw (Welsh Government)",
       "category": "not-held-destroyed",
-      "sha256": "a1a8dc06348a0d22ce9fa3c09cc3719a196179b3faf7342357881fbaa622a345"
+      "sha256": "a1a8dc06348a0d22ce9fa3c09cc3719a196179b3faf7342357881fbaa622a345",
+      "fingerprint": "a1a8dc06348a0d22ce9fa3c09cc3719a196179b3faf7342357881fbaa622a345",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Glamorgan Archives",
       "category": "note-only",
-      "sha256": "f02df0165690b53125dad797dda069bd67a37f35576095f76e75223e697db67b"
+      "sha256": "f02df0165690b53125dad797dda069bd67a37f35576095f76e75223e697db67b",
+      "fingerprint": "f02df0165690b53125dad797dda069bd67a37f35576095f76e75223e697db67b",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Heneb (formerly GGAT)",
       "category": "refused",
-      "sha256": "03acbbcb7b0724b23d474def634d82051241bcd531a1235f1816497bd37b8ba5"
+      "sha256": "03acbbcb7b0724b23d474def634d82051241bcd531a1235f1816497bd37b8ba5",
+      "fingerprint": "03acbbcb7b0724b23d474def634d82051241bcd531a1235f1816497bd37b8ba5",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Vale of Glamorgan Council",
       "category": "partial",
-      "sha256": "5c5da1ba17676470fc4ff3aaa9c9e6d66cb5e435c57c96fcc190c3568bb07b02"
+      "sha256": "5c5da1ba17676470fc4ff3aaa9c9e6d66cb5e435c57c96fcc190c3568bb07b02",
+      "fingerprint": "5c5da1ba17676470fc4ff3aaa9c9e6d66cb5e435c57c96fcc190c3568bb07b02",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Audit Wales",
       "category": "no-reply",
-      "sha256": "a4e6dce4b7e2683ca7046c95cfbb678c1494b7b5eeb5e8f1fad4795f5ab646f8"
+      "sha256": "a4e6dce4b7e2683ca7046c95cfbb678c1494b7b5eeb5e8f1fad4795f5ab646f8",
+      "fingerprint": "a4e6dce4b7e2683ca7046c95cfbb678c1494b7b5eeb5e8f1fad4795f5ab646f8",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Information Commissioner's Office",
       "category": "refused",
-      "sha256": "d491f29f4276ff2e6aef41b4a50c496e1c67ace11d5b4f95933a788f2a6f0b5a"
+      "sha256": "d491f29f4276ff2e6aef41b4a50c496e1c67ace11d5b4f95933a788f2a6f0b5a",
+      "fingerprint": "d491f29f4276ff2e6aef41b4a50c496e1c67ace11d5b4f95933a788f2a6f0b5a",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "SFO",
       "category": "answered",
-      "sha256": "7adb5cb52e880069858955133de11d3846a14f3507b59ea2c0aebe1dc3327be7"
+      "sha256": "7adb5cb52e880069858955133de11d3846a14f3507b59ea2c0aebe1dc3327be7",
+      "fingerprint": "7adb5cb52e880069858955133de11d3846a14f3507b59ea2c0aebe1dc3327be7",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Treescene (Forest of Cardiff related party)",
       "category": "no-reply",
-      "sha256": "61aaa219f65d23a0bc7a5074f97498c418f1c2d525b1221063c68973a01e6f79"
+      "sha256": "61aaa219f65d23a0bc7a5074f97498c418f1c2d525b1221063c68973a01e6f79",
+      "fingerprint": "61aaa219f65d23a0bc7a5074f97498c418f1c2d525b1221063c68973a01e6f79",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Persimmon Homes (successor to Ideal Homes)",
       "category": "refused",
-      "sha256": "ab0cea5dba88c338d1c961f13d0244f2d20911b7402518b1675679e46b23980b"
+      "sha256": "ab0cea5dba88c338d1c961f13d0244f2d20911b7402518b1675679e46b23980b",
+      "fingerprint": "ab0cea5dba88c338d1c961f13d0244f2d20911b7402518b1675679e46b23980b",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Archaeology Data Service",
       "category": "note-only",
-      "sha256": "8cbd588390f1f9928d11cedb927ee2988e82032f403e32aeea416469f1032ee6"
+      "sha256": "8cbd588390f1f9928d11cedb927ee2988e82032f403e32aeea416469f1032ee6",
+      "fingerprint": "8cbd588390f1f9928d11cedb927ee2988e82032f403e32aeea416469f1032ee6",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "BP plc archive (BP Properties Ltd)",
       "category": "refused",
-      "sha256": "885a7c16c05d6cfb6dc606984641ac65b6a29c0d38a2636ccf9cb6fc309650d5"
+      "sha256": "885a7c16c05d6cfb6dc606984641ac65b6a29c0d38a2636ccf9cb6fc309650d5",
+      "fingerprint": "885a7c16c05d6cfb6dc606984641ac65b6a29c0d38a2636ccf9cb6fc309650d5",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Blake Morgan LLP",
       "category": "not-held-destroyed",
-      "sha256": "bd9000696461b4455ef85c98393fbcaf44858ac5ee164b674e623bfa1e558652"
+      "sha256": "bd9000696461b4455ef85c98393fbcaf44858ac5ee164b674e623bfa1e558652",
+      "fingerprint": "bd9000696461b4455ef85c98393fbcaf44858ac5ee164b674e623bfa1e558652",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Cardiff Council (FOI / property)",
       "category": "no-reply",
-      "sha256": "ebdff980d7738a97c405f9d129f719b6d57218a0b1e7cb63e8ee6a8e86d94c52"
+      "sha256": "ebdff980d7738a97c405f9d129f719b6d57218a0b1e7cb63e8ee6a8e86d94c52",
+      "fingerprint": "ebdff980d7738a97c405f9d129f719b6d57218a0b1e7cb63e8ee6a8e86d94c52",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Cardiff County Court / HMCTS Cardiff",
       "category": "not-held-destroyed",
-      "sha256": "0af0d8cc44b619d106407dc8f224d58a52dcece9792b7a812cdbb20990f3ecf0"
+      "sha256": "0af0d8cc44b619d106407dc8f224d58a52dcece9792b7a812cdbb20990f3ecf0",
+      "fingerprint": "0af0d8cc44b619d106407dc8f224d58a52dcece9792b7a812cdbb20990f3ecf0",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Church in Wales",
       "category": "no-reply",
-      "sha256": "37ce75a75700559051f1f9b2db65b876b8bce8304309d6c5138d864052400ca3"
+      "sha256": "37ce75a75700559051f1f9b2db65b876b8bce8304309d6c5138d864052400ca3",
+      "fingerprint": "37ce75a75700559051f1f9b2db65b876b8bce8304309d6c5138d864052400ca3",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Cotswold Archaeology",
       "category": "answered",
-      "sha256": "de54c4745cd292ba0bdb5bf13d5510f2ba13d91e267f7c25cc8bc03423486ee9"
+      "sha256": "de54c4745cd292ba0bdb5bf13d5510f2ba13d91e267f7c25cc8bc03423486ee9",
+      "fingerprint": "de54c4745cd292ba0bdb5bf13d5510f2ba13d91e267f7c25cc8bc03423486ee9",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Darwin Gray LLP",
       "category": "not-held-destroyed",
-      "sha256": "bb35e9a721588b9244dec55e864807ebaa36a8490fc94bd5b959629ccce436a6"
+      "sha256": "bb35e9a721588b9244dec55e864807ebaa36a8490fc94bd5b959629ccce436a6",
+      "fingerprint": "bb35e9a721588b9244dec55e864807ebaa36a8490fc94bd5b959629ccce436a6",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Falcon Chambers / Landmark Chambers",
       "category": "no-reply",
-      "sha256": "da33c22cbfe80f027c439a114e24e3c346c568cbb071b7bf41107214d2d2548d"
+      "sha256": "da33c22cbfe80f027c439a114e24e3c346c568cbb071b7bf41107214d2d2548d",
+      "fingerprint": "da33c22cbfe80f027c439a114e24e3c346c568cbb071b7bf41107214d2d2548d",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "HM Land Registry",
       "category": "refused",
-      "sha256": "aa27f08eb3b47bce37f0527677ef10d8491b82feed7b77ccd89cbd0e870efe5d"
+      "sha256": "aa27f08eb3b47bce37f0527677ef10d8491b82feed7b77ccd89cbd0e870efe5d",
+      "fingerprint": "aa27f08eb3b47bce37f0527677ef10d8491b82feed7b77ccd89cbd0e870efe5d",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "ITV Wales",
       "category": "fee-quoted",
-      "sha256": "b4d590ad4f231350c0c831f6169fa459008e074d2d0ca40516382423dc12e36f"
+      "sha256": "b4d590ad4f231350c0c831f6169fa459008e074d2d0ca40516382423dc12e36f",
+      "fingerprint": "b4d590ad4f231350c0c831f6169fa459008e074d2d0ca40516382423dc12e36f",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Linklaters LLP",
       "category": "no-reply",
-      "sha256": "ac8898b0c01869986e1a7f10d7780f48e330b38e5d8c465102e442917ac6dc32"
+      "sha256": "ac8898b0c01869986e1a7f10d7780f48e330b38e5d8c465102e442917ac6dc32",
+      "fingerprint": "ac8898b0c01869986e1a7f10d7780f48e330b38e5d8c465102e442917ac6dc32",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Ministry of Justice disclosure team",
       "category": "not-held-destroyed",
-      "sha256": "062c38b4ef1335e288f8cba99f0f73e4c27b5384f1c07faa8a75d4aa503a7db7"
+      "sha256": "062c38b4ef1335e288f8cba99f0f73e4c27b5384f1c07faa8a75d4aa503a7db7",
+      "fingerprint": "062c38b4ef1335e288f8cba99f0f73e4c27b5384f1c07faa8a75d4aa503a7db7",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Modern Records Centre, Warwick",
       "category": "not-held-destroyed",
-      "sha256": "84dea5c1b07d85e7dab7005c9abd85b25db4ff63db31f46237e5c382e9cc41ba"
+      "sha256": "84dea5c1b07d85e7dab7005c9abd85b25db4ff63db31f46237e5c382e9cc41ba",
+      "fingerprint": "84dea5c1b07d85e7dab7005c9abd85b25db4ff63db31f46237e5c382e9cc41ba",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "National Library of Wales",
       "category": "note-only",
-      "sha256": "a7b12539b607163ccd36b44f7a87e2601877666bc81c3bce8a0580f92ef3d1ed"
+      "sha256": "a7b12539b607163ccd36b44f7a87e2601877666bc81c3bce8a0580f92ef3d1ed",
+      "fingerprint": "a7b12539b607163ccd36b44f7a87e2601877666bc81c3bce8a0580f92ef3d1ed",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "PEDW (planning appeals)",
       "category": "not-held-destroyed",
-      "sha256": "ce897ae138e30b1de4d9bc59837f2c65e425b59a30b200462048dfa9d487322e"
+      "sha256": "ce897ae138e30b1de4d9bc59837f2c65e425b59a30b200462048dfa9d487322e",
+      "fingerprint": "ce897ae138e30b1de4d9bc59837f2c65e425b59a30b200462048dfa9d487322e",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Parliamentary Archives / House of Lords",
       "category": "no-reply",
-      "sha256": "46f583da4322820538c39d52d5fff83ddefbb023c91bbab314cf77e0771d22a6"
+      "sha256": "46f583da4322820538c39d52d5fff83ddefbb023c91bbab314cf77e0771d22a6",
+      "fingerprint": "46f583da4322820538c39d52d5fff83ddefbb023c91bbab314cf77e0771d22a6",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "RCAHMW (Coflein / NMRW)",
       "category": "refused",
-      "sha256": "4226a95722215488f7aacb5fc57412b182b06b25c05df3a355f0217377c8f054"
+      "sha256": "4226a95722215488f7aacb5fc57412b182b06b25c05df3a355f0217377c8f054",
+      "fingerprint": "4226a95722215488f7aacb5fc57412b182b06b25c05df3a355f0217377c8f054",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Senedd committee",
       "category": "answered",
-      "sha256": "2e9e58ec11b96fb19275595d0c04c1e06f7e0c0c62ed55b94142b7cadf300675"
+      "sha256": "2e9e58ec11b96fb19275595d0c04c1e06f7e0c0c62ed55b94142b7cadf300675",
+      "fingerprint": "2e9e58ec11b96fb19275595d0c04c1e06f7e0c0c62ed55b94142b7cadf300675",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "South Wales Police",
       "category": "refused",
-      "sha256": "88004b5635a1fa209ae6ef140e997a74c9533469905b3f725176a0dfde587300"
+      "sha256": "88004b5635a1fa209ae6ef140e997a74c9533469905b3f725176a0dfde587300",
+      "fingerprint": "88004b5635a1fa209ae6ef140e997a74c9533469905b3f725176a0dfde587300",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "The National Archives",
       "category": "refused",
-      "sha256": "61e19674257c2f9723e15a8e32fca8cde5a3d2da7cd961dbc78956b7b0e478c6"
+      "sha256": "61e19674257c2f9723e15a8e32fca8cde5a3d2da7cd961dbc78956b7b0e478c6",
+      "fingerprint": "61e19674257c2f9723e15a8e32fca8cde5a3d2da7cd961dbc78956b7b0e478c6",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Wales Office (UK Government)",
       "category": "no-reply",
-      "sha256": "91d413d7b9467354ea1e85a55e4aa52967d79087370fd87fe7c8caa5b17c383e"
+      "sha256": "91d413d7b9467354ea1e85a55e4aa52967d79087370fd87fe7c8caa5b17c383e",
+      "fingerprint": "91d413d7b9467354ea1e85a55e4aa52967d79087370fd87fe7c8caa5b17c383e",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Welsh Government",
       "category": "answered",
-      "sha256": "3b5c6d2d2c39e6b2dec9f43cb58b4d8d767ee39f45063dee3cd3fbf44945ef65"
+      "sha256": "3b5c6d2d2c39e6b2dec9f43cb58b4d8d767ee39f45063dee3cd3fbf44945ef65",
+      "fingerprint": "3b5c6d2d2c39e6b2dec9f43cb58b4d8d767ee39f45063dee3cd3fbf44945ef65",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Crown Prosecution Service",
       "category": "answered",
-      "sha256": "0825b697f1fc391b2b300af8c5b5efd6212bb98176f4d6376693f65a7be063fa"
+      "sha256": "0825b697f1fc391b2b300af8c5b5efd6212bb98176f4d6376693f65a7be063fa",
+      "fingerprint": "0825b697f1fc391b2b300af8c5b5efd6212bb98176f4d6376693f65a7be063fa",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Companies House",
       "category": "not-held-destroyed",
-      "sha256": "8731fc75969e07357eea586624e366da58eb7767b8ab1fa2c88f576480b78278"
+      "sha256": "8731fc75969e07357eea586624e366da58eb7767b8ab1fa2c88f576480b78278",
+      "fingerprint": "8731fc75969e07357eea586624e366da58eb7767b8ab1fa2c88f576480b78278",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "BP Legal (bplegal.co.uk)",
       "category": "refused",
-      "sha256": "38509f36aeef8636fb13c71aa8a276ade72c4883cf000ad85236383ece975c25"
+      "sha256": "38509f36aeef8636fb13c71aa8a276ade72c4883cf000ad85236383ece975c25",
+      "fingerprint": "38509f36aeef8636fb13c71aa8a276ade72c4883cf000ad85236383ece975c25",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Ministry of Defence (Army Secretariat)",
       "category": "answered",
-      "sha256": "f400fcac56e532cd0782284410a92059b34634011c01fc7e7b0cdf39faab9f01"
+      "sha256": "f400fcac56e532cd0782284410a92059b34634011c01fc7e7b0cdf39faab9f01",
+      "fingerprint": "f400fcac56e532cd0782284410a92059b34634011c01fc7e7b0cdf39faab9f01",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "RICS",
       "category": "not-held-destroyed",
-      "sha256": "2ccb1c756e12546c04195802f125c562c1cad0466008c53ff6d314c2d00b2bc0"
+      "sha256": "2ccb1c756e12546c04195802f125c562c1cad0466008c53ff6d314c2d00b2bc0",
+      "fingerprint": "2ccb1c756e12546c04195802f125c562c1cad0466008c53ff6d314c2d00b2bc0",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Capital Law",
       "category": "answered",
-      "sha256": "c02c0bea08ce426bcfac560b05804de7da855a69fcb07165a52a9589dd27b5b5"
+      "sha256": "c02c0bea08ce426bcfac560b05804de7da855a69fcb07165a52a9589dd27b5b5",
+      "fingerprint": "c02c0bea08ce426bcfac560b05804de7da855a69fcb07165a52a9589dd27b5b5",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Loosemores",
       "category": "no-reply",
-      "sha256": "65576b5fdbcb19cb38c7440c540aa70c08f10c43f9312b85d0698c21eca1a66c"
+      "sha256": "65576b5fdbcb19cb38c7440c540aa70c08f10c43f9312b85d0698c21eca1a66c",
+      "fingerprint": "65576b5fdbcb19cb38c7440c540aa70c08f10c43f9312b85d0698c21eca1a66c",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Government Legal Department (Bona Vacantia)",
       "category": "partial",
-      "sha256": "de010e2b6fe6b30cbad78e822000972045ef8df7b94a00888a23e7a68e47d2b5"
+      "sha256": "de010e2b6fe6b30cbad78e822000972045ef8df7b94a00888a23e7a68e47d2b5",
+      "fingerprint": "de010e2b6fe6b30cbad78e822000972045ef8df7b94a00888a23e7a68e47d2b5",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Hugh James",
       "category": "no-reply",
-      "sha256": "bbe989946a3653b2a7c81fc564d138571bdadb58fdda6077e47dc95eccc02052"
+      "sha256": "bbe989946a3653b2a7c81fc564d138571bdadb58fdda6077e47dc95eccc02052",
+      "fingerprint": "bbe989946a3653b2a7c81fc564d138571bdadb58fdda6077e47dc95eccc02052",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Mount Stuart (Bute archive)",
       "category": "not-held-destroyed",
-      "sha256": "f15a0a5edc8671f09d1326e711968d07810a36541fcaa16f8d25157bc052ac72"
+      "sha256": "f15a0a5edc8671f09d1326e711968d07810a36541fcaa16f8d25157bc052ac72",
+      "fingerprint": "f15a0a5edc8671f09d1326e711968d07810a36541fcaa16f8d25157bc052ac72",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Charity Commission for England and Wales",
       "category": "draft-only",
-      "sha256": "101855192b1bcac9486d20b1ba902c0e4627db378e7dc39983a9d4263d0f527e"
+      "sha256": "101855192b1bcac9486d20b1ba902c0e4627db378e7dc39983a9d4263d0f527e",
+      "fingerprint": "101855192b1bcac9486d20b1ba902c0e4627db378e7dc39983a9d4263d0f527e",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Court of Appeal (Civil Division), Civil Appeals Office",
       "category": "draft-only",
-      "sha256": "a89f4ff211ffdb3e63e4ebabe70e8ff55a4e2c991bcca92560a8878b6342e3b5"
+      "sha256": "a89f4ff211ffdb3e63e4ebabe70e8ff55a4e2c991bcca92560a8878b6342e3b5",
+      "fingerprint": "a89f4ff211ffdb3e63e4ebabe70e8ff55a4e2c991bcca92560a8878b6342e3b5",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Cushman & Wakefield Debenham Tie Leung Ltd (successor to Debenham Tewson & Chinnocks / DTZ)",
       "category": "draft-only",
-      "sha256": "2e3e9e4e8ea39ca84e485348b2ed79abd71a0b366be71d318579e4d8c072338e"
+      "sha256": "2e3e9e4e8ea39ca84e485348b2ed79abd71a0b366be71d318579e4d8c072338e",
+      "fingerprint": "2e3e9e4e8ea39ca84e485348b2ed79abd71a0b366be71d318579e4d8c072338e",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Forest of Cardiff (charity 1002867, company 02591796)",
       "category": "draft-only",
-      "sha256": "2a605db407088ce5a99f8bda34fd4f41f14ec70bd5a82b986da5d76fce8fa713"
+      "sha256": "2a605db407088ce5a99f8bda34fd4f41f14ec70bd5a82b986da5d76fce8fa713",
+      "fingerprint": "2a605db407088ce5a99f8bda34fd4f41f14ec70bd5a82b986da5d76fce8fa713",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Historic England",
       "category": "draft-only",
-      "sha256": "0bfe08401ae34d120c9d626083317494844219e7845e89e1e63f861d709fd579"
+      "sha256": "0bfe08401ae34d120c9d626083317494844219e7845e89e1e63f861d709fd579",
+      "fingerprint": "0bfe08401ae34d120c9d626083317494844219e7845e89e1e63f861d709fd579",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Information Commissioner's Office",
       "category": "draft-only",
-      "sha256": "c92239fe75824898c56ad3c9d74147c8c79f22444ed79e4f17809178378b1822"
+      "sha256": "c92239fe75824898c56ad3c9d74147c8c79f22444ed79e4f17809178378b1822",
+      "fingerprint": "c92239fe75824898c56ad3c9d74147c8c79f22444ed79e4f17809178378b1822",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Natural Resources Wales",
       "category": "draft-only",
-      "sha256": "b76e33c29322bdf1a023c604ab7a921767f4e65ab3c22568e95f10b0e3fc4236"
+      "sha256": "b76e33c29322bdf1a023c604ab7a921767f4e65ab3c22568e95f10b0e3fc4236",
+      "fingerprint": "b76e33c29322bdf1a023c604ab7a921767f4e65ab3c22568e95f10b0e3fc4236",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Public Services Ombudsman for Wales",
       "category": "draft-only",
-      "sha256": "c0c17ef63afdeda90972150435cae73091248479c6178b3444e30a50a58454e7"
+      "sha256": "c0c17ef63afdeda90972150435cae73091248479c6178b3444e30a50a58454e7",
+      "fingerprint": "c0c17ef63afdeda90972150435cae73091248479c6178b3444e30a50a58454e7",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "The Wildlife Trust of South and West Wales",
       "category": "draft-only",
-      "sha256": "51f7968734bdd380d223c7e33ff3ab7bea0cd6c0aef65c2d9387faccf9d989b8"
+      "sha256": "51f7968734bdd380d223c7e33ff3ab7bea0cd6c0aef65c2d9387faccf9d989b8",
+      "fingerprint": "51f7968734bdd380d223c7e33ff3ab7bea0cd6c0aef65c2d9387faccf9d989b8",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "Valuation Office Agency",
       "category": "draft-only",
-      "sha256": "aefe492247f422e00959909cbcb6a9c814f52c1a2864c5b8e7c01d1c6e9c03be"
+      "sha256": "aefe492247f422e00959909cbcb6a9c814f52c1a2864c5b8e7c01d1c6e9c03be",
+      "fingerprint": "aefe492247f422e00959909cbcb6a9c814f52c1a2864c5b8e7c01d1c6e9c03be",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     },
     {
       "institution": "BP corporate / BP Properties",
       "category": "no-reply",
-      "sha256": "9b3ce93f1b083b55cada4d46d29e2da228ef3eb33bce752ff47da8937834f09c"
+      "sha256": "9b3ce93f1b083b55cada4d46d29e2da228ef3eb33bce752ff47da8937834f09c",
+      "fingerprint": "9b3ce93f1b083b55cada4d46d29e2da228ef3eb33bce752ff47da8937834f09c",
+      "source_db": "catalogue",
+      "record_status": "catalogue",
+      "migrated_from": null,
+      "migrated_at": null
     }
   ]
 }
