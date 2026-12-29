@@ -136,3 +136,15 @@ html[data-ghf-mode="night"] .prx-page{background:#101110;color:#f3ebdc;}
 .prx-dialog::backdrop{background:color-mix(in srgb,#0b0d0c 58%,transparent);backdrop-filter:blur(8px)}
 @container (max-width:560px){.prx-tile{padding:10px 4px}.prx-bar-label{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.prx *,.prx *::after{animation:none!important;transition:none!important}}
+
+/* 1.6.0 dashboard presentation standard (owner 29 Dec 15:50): actual patterns
+   reused from cedwyn-emails reference — glass gauges, radial rings, gradient bars. */
+.prx::before{background:radial-gradient(420px 200px at 15% 0,rgba(94,234,212,.20),transparent 65%),radial-gradient(420px 220px at 85% 0,rgba(216,238,176,.14),transparent 65%);filter:blur(6px)}
+.prx-tile,.prx-panel,.prx-count{border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 45%,rgba(10,20,24,.55));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,border-color .35s}
+.prx-tile:hover,.prx-tile:focus-visible{transform:translateY(-4px);border-color:rgba(94,234,212,.55);box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 0 1px rgba(94,234,212,.25),0 8px 30px rgba(94,234,212,.18);outline:none}
+.prx-ring-track{stroke:rgba(255,255,255,.09)}
+.prx-ring-fill{filter:drop-shadow(0 0 6px rgba(94,234,212,.65));transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)}
+.prx-bar-fill{background:linear-gradient(to right,#0f766e,#2dd4bf 55%,#d8eeb0);box-shadow:0 0 14px rgba(45,212,191,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.prx-dialog{border-radius:20px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(165deg,#1c2b31,#101b20);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.prx-dialog::backdrop{background:rgba(4,10,12,.72);backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.prx *{animation:none!important;transition:none!important}}
