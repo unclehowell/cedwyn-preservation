@@ -1,8 +1,9 @@
 (function () {
   'use strict';
-  const ENDPOINTS = ['/preservation/api/register', '/preservation/_db/view.json'];
+  const ENDPOINTS = ['/preservation/api/register', 'status.json'];
+  const CACHE_KEY = 'preservation-status-v1';
   const FIELDS = ['institution','type','status','channel','foi_bound','notice_date','first_request','reply','category','note'];
-  const CATEGORIES = [['accepted','Accepted — named hold','teal','Explicit agreement to preserve: named officer, date, systems/scope.'],['note-only','Note-only / general assurance','amber','Case-file note, no-intention statement or general designation; no system flag or named hold. Not accepted. Includes NLW 1974 HTV clips (note-only) and Glamorgan designation.'],['refused','Refused / will not confirm','coral','Declined to preserve, will not confirm a hold, or refusal on file.'],['not-held-destroyed','Not held / destroyed','coral','Not-held or exemption outcome, or records destroyed/exhausted.'],['answered','Answered, no hold stated','blue','Reply on file, no refusal, no hold stated.'],['fee-quoted','Fee quoted, not paid','gold','Fee quoted; no hold agreed. ITV: archive at NLW, no preservation agreement.'],['no-reply','No reply','amber','Notice sent, no reply yet.'],['draft-only','Draft only','blue','Preservation notice drafted, not sent.']];
+  const CATEGORIES = [['accepted','Full holds — named','teal','Explicit agreement to preserve everything asked for: named officer, date, systems/scope.'],['partial','Partial holds','gold','Explicit agreement to preserve some records only, or for a limited time. Not a full hold: the rest is not confirmed preserved.'],['note-only','Note-only / general assurance','amber','Case-file note, no-intention statement or general designation; no system flag or named hold. Not accepted. Includes NLW 1974 HTV clips (note-only) and Glamorgan designation.'],['refused','Refused / will not confirm','coral','Declined to preserve, will not confirm a hold, or refusal on file.'],['not-held-destroyed','Not held / destroyed','coral','Not-held or exemption outcome, or records destroyed/exhausted.'],['answered','Answered, no hold stated','blue','Reply on file, no refusal, no hold stated.'],['fee-quoted','Fee quoted, not paid','gold','Fee quoted; no hold agreed. ITV: archive at NLW, no preservation agreement.'],['no-reply','No reply','amber','Notice sent, no reply yet.'],['draft-only','Draft only','blue','Preservation notice drafted, not sent.']];
   const COUNTS = ['institutions','sent','drafted','held','reply_items','no_reply'];
   const statuses = new Map([['sent','sent'],['acknowledged','sent'],['drafted','drafted'],['drafted (paused)','drafted'],['held','held'],['unknown','unknown'],['unknown / unverified','unknown']]);
   const outcomes = new Map([['no reply yet','none'],['rejected / refused','refused'],['answered, no refusal on file','answered'],['fee quoted, not paid','fee']]);
@@ -101,7 +102,8 @@
     const sent=model.byStatus('sent');const awaiting=sent.filter(e=>e.replyKind==='none');
     const metric=(label,entries,den,colour,extra={})=>({title:label,label,entries,n:entries.length,total:den,colour,spoken:`${label}: ${entries.length} of ${den}. View public status details`,...extra});
     const gauges=newEl('div','prx-gauges'), panels=newEl('div','prx-panels');
-    gauges.append(ring(metric('Accepted — named hold',model.byCategory('accepted'),total,'teal',{icon:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',description:'Explicit agreement to preserve with named officer, date and systems/scope. Note-only and general assurances do not count as accepted.'}),model,cache),
+    gauges.append(ring(metric('Full holds',model.byCategory('accepted'),total,'teal',{icon:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',description:'Explicit agreement to preserve everything asked for, with named officer, date and systems/scope. Partial holds, note-only and general assurances do not count as full holds.'}),model,cache),
+      ring(metric('Partial holds',model.byCategory('partial'),total,'gold',{icon:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 3v18',description:'Explicit agreement to preserve some records only, or for a limited time. Everything outside that scope is not confirmed preserved.'}),model,cache),
       ring(metric('Notices sent',sent,total,'teal',{icon:'M3 12l5 5L21 5'}),model,cache));
     const responses=CATEGORIES.map(([id,label,colour,desc])=>metric(label,model.byCategory(id),total,colour,{description:desc}));
     const requests=[['Sent','sent'],['Draft only','drafted'],['Held','held']].map(([label,k])=>metric(label,model.byStatus(k),total,colours[k]));
@@ -111,22 +113,34 @@
       const button=activate(newEl('button','prx-count'),{label,title:label,spoken:`${n} ${label}. View public status details`,description:desc,entries},model,cache);
       button.append(newEl('b','',n),newEl('span','',label));return button;
     }
-    counts.append(badge('Custodians',total,`${total} custodians in the status snapshot.`,model.entries),
+    counts.append(badge('Custodians listed',total,`${total} custodians in the status snapshot. This list is known to be incomplete: more possible record holders have been identified since, but identification alone means they have not been asked and have not agreed to preserve anything, so they are not counted here.`,model.entries),
       badge('As of '+dateText(model.generated),total,`${total} custodians. Categories sum to ${total}. Snapshot ${dateText(model.generated)}.`),badge('Reply records',model.counts.reply_items,`${model.counts.reply_items} reply records in the snapshot. This is an aggregate count, not a count of custodians. Individual reply records are not available on this public dashboard.`));
     charts.replaceChildren(gauges,panels,counts);charts.hidden=false;state.hidden=true;root.dataset.state=cache?'cached':'ready';
   }
   dialog.addEventListener('close',()=>{if(opener)opener.focus({preventScroll:true});detail.replaceChildren();});
   dialog.querySelector('form').addEventListener('submit',(event)=>{if(typeof dialog.close!=='function'){event.preventDefault();dialog.removeAttribute('open');opener?.focus();detail.replaceChildren();}});
   async function load() {
-    let cache = false;
+    // Last good copy on the visitor's device first, so the dashboard still
+    // shows dated numbers if the main site or centre is unreachable.
+    try {
+      const saved=localStorage.getItem(CACHE_KEY);
+      if(saved) render(statusModel(JSON.parse(saved)),true);
+    } catch (_) {}
     for(const url of ENDPOINTS) {
       try {
         const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',headers:{Accept:'application/json'}});
         if(!response.ok || !(response.headers.get('content-type')||'').toLowerCase().startsWith('application/json')) throw new Error('Status unavailable');
-        render(statusModel(await response.json()),cache);return;
-      } catch (_) { cache=true; }
+        const doc=await response.json();
+        render(statusModel(doc),false);
+        try { localStorage.setItem(CACHE_KEY,JSON.stringify(doc)); } catch (_) {}
+        return;
+      } catch (_) {}
     }
-    root.dataset.state='unavailable';state.textContent='Status unavailable';
+    if(root.dataset.state!=='cached'){root.dataset.state='unavailable';state.hidden=false;state.textContent='Status unavailable';}
+  }
+  if(location.hostname.endsWith('github.io')){
+    const banner=newEl('p','prx-status','Fallback copy — the main address is bucklerfamily.estate/preservation/');
+    root.prepend(banner);
   }
   state.hidden=false;
   load();

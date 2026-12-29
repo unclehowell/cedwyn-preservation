@@ -1,7 +1,7 @@
 {
   "title": "Register of records preservation notices",
   "subject": "Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth, and land at Llandough and Leckwith",
-  "updated": "2026-12-18T18:00Z",
+  "updated": "2026-12-27T20:41Z",
   "method": "A notice counts as sent only when the outgoing message is on file. The first-request date is the earliest located sent preservation-related request to that named custodian; drafts, acknowledgements, replies, oversight referrals and later follow-ups do not count. A request does not prove the recipient applied or accepted a hold. Each entry preserves its response history and links to the source email record where available.",
   "statuses": [
     "sent",
@@ -85,7 +85,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-04"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Cadw (Welsh Government)",
@@ -141,7 +143,9 @@
         "note": "Earliest located preservation-related request to Cadw. It asks for preservation consideration; it is not proof of a formal hold or acceptance."
       },
       "preservation_category": "not-held-destroyed",
-      "preservation_note": "1988 listing file destroyed, no transfer record."
+      "preservation_note": "1988 listing file destroyed, no transfer record.",
+      "category": "not-held-destroyed",
+      "note": "1988 listing file destroyed, no transfer record."
     },
     {
       "institution": "Glamorgan Archives",
@@ -250,7 +254,9 @@
         "latest_rejection": "2026-07-24"
       },
       "preservation_category": "note-only",
-      "preservation_note": "Material designated suitable for permanent preservation and would not be destroyed, but no case flag / named hold. Not accepted."
+      "preservation_note": "Material designated suitable for permanent preservation and would not be destroyed, but no case flag / named hold. Not accepted.",
+      "category": "note-only",
+      "note": "Material designated suitable for permanent preservation and would not be destroyed, but no case flag / named hold. Not accepted."
     },
     {
       "institution": "Heneb (formerly GGAT)",
@@ -322,7 +328,9 @@
         "category": "formal multi-recipient preservation notice",
         "verified": true,
         "note": "First directly evidenced Heneb recipient attribution. The earlier 29 May register cross-reference is not visible in that email's indexed recipient metadata and is not treated as verified."
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "Vale of Glamorgan Council",
@@ -344,7 +352,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-07-07"
-      }
+      },
+      "category": "partial",
+      "note": "Partial hold only: on 16 Dec 2026 the council confirmed previous/historic requests handled by that team had not been deleted or destroyed. The planning file and wider scope are not confirmed, and no named officer or hold date was given. Not a full hold."
     },
     {
       "institution": "Audit Wales",
@@ -358,7 +368,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Information Commissioner's Office",
@@ -380,7 +392,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-08-10"
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "SFO",
@@ -394,7 +408,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "Treescene (Forest of Cardiff related party)",
@@ -408,7 +424,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Persimmon Homes (successor to Ideal Homes)",
@@ -432,7 +450,9 @@
         "latest_rejection": "2026-11-04"
       },
       "preservation_category": "refused",
-      "preservation_note": "Refused engagement/search; no hold."
+      "preservation_note": "Refused engagement/search; no hold.",
+      "category": "refused",
+      "note": "Refused engagement/search; no hold."
     },
     {
       "institution": "Archaeology Data Service",
@@ -448,7 +468,9 @@
         "fees": []
       },
       "preservation_category": "note-only",
-      "preservation_note": "General preserved-in-perpetuity position; no named case hold. Not accepted."
+      "preservation_note": "General preserved-in-perpetuity position; no named case hold. Not accepted.",
+      "category": "note-only",
+      "note": "General preserved-in-perpetuity position; no named case hold. Not accepted."
     },
     {
       "institution": "BP plc archive (BP Properties Ltd)",
@@ -476,7 +498,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-08-25"
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "Blake Morgan LLP",
@@ -498,7 +522,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-10-22"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Cardiff Council (FOI / property)",
@@ -512,7 +538,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Cardiff County Court / HMCTS Cardiff",
@@ -540,7 +568,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-08-24"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Church in Wales",
@@ -554,7 +584,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Cotswold Archaeology",
@@ -568,7 +600,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "Darwin Gray LLP",
@@ -590,7 +624,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-02"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Falcon Chambers / Landmark Chambers",
@@ -604,7 +640,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "HM Land Registry",
@@ -634,7 +672,9 @@
         "category": "first-registration file preservation request",
         "verified": true,
         "note": "Direct request concerning WA231076 and WA240304 first-registration files."
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "ITV Wales",
@@ -657,7 +697,9 @@
         ]
       },
       "preservation_category": "fee-quoted",
-      "preservation_note": "ITV archive moved to National Library of Wales (2012); Cat DV is the only reference stated Dec 2026. No preservation agreement with ITV. 1974 HTV clips are held at NLW, note-only there — not an accepted hold."
+      "preservation_note": "ITV archive moved to National Library of Wales (2012); Cat DV is the only reference stated Dec 2026. No preservation agreement with ITV. 1974 HTV clips are held at NLW, note-only there — not an accepted hold.",
+      "category": "fee-quoted",
+      "note": "ITV archive moved to National Library of Wales (2012); Cat DV is the only reference stated Dec 2026. No preservation agreement with ITV. 1974 HTV clips are held at NLW, note-only there — not an accepted hold."
     },
     {
       "institution": "Linklaters LLP",
@@ -671,7 +713,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Ministry of Justice disclosure team",
@@ -693,7 +737,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-06-30"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Modern Records Centre, Warwick",
@@ -715,7 +761,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-10"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "National Library of Wales",
@@ -745,7 +793,9 @@
         "latest_rejection": "2026-11-05"
       },
       "preservation_category": "note-only",
-      "preservation_note": "1974 HTV Report Wales clips (CAN 2775 item 4; CAN 2904 item 8) exist at NLW Screen and Sound Archive. Position checked Dec 2026: case-file note only, no catalogue/system flag and no named hold date. Not accepted."
+      "preservation_note": "1974 HTV Report Wales clips (CAN 2775 item 4; CAN 2904 item 8) exist at NLW Screen and Sound Archive. Position checked Dec 2026: case-file note only, no catalogue/system flag and no named hold date. Not accepted.",
+      "category": "note-only",
+      "note": "1974 HTV Report Wales clips (CAN 2775 item 4; CAN 2904 item 8) exist at NLW Screen and Sound Archive. Position checked Dec 2026: case-file note only, no catalogue/system flag and no named hold date. Not accepted."
     },
     {
       "institution": "PEDW (planning appeals)",
@@ -767,7 +817,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-10-08"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Parliamentary Archives / House of Lords",
@@ -781,7 +833,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "RCAHMW (Coflein / NMRW)",
@@ -828,7 +882,9 @@
           }
         ],
         "latest_rejection": "2026-11-03"
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "Senedd committee",
@@ -842,7 +898,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "South Wales Police",
@@ -890,7 +948,9 @@
         "category": "preservation / litigation-hold request",
         "verified": true,
         "note": "Direct request concerning records relating to the 1988 possession and demolition."
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "The National Archives",
@@ -937,7 +997,9 @@
           }
         ],
         "latest_rejection": "2026-11-10"
-      }
+      },
+      "category": "refused",
+      "note": null
     },
     {
       "institution": "Wales Office (UK Government)",
@@ -959,7 +1021,9 @@
         "category": "records-preservation request",
         "verified": true,
         "note": "Earliest located direct preservation request to the Wales Office."
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Welsh Government",
@@ -973,7 +1037,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "Crown Prosecution Service",
@@ -987,7 +1053,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "Companies House",
@@ -1010,7 +1078,9 @@
         ]
       },
       "preservation_category": "not-held-destroyed",
-      "preservation_note": "Mountjoy Ltd and Western Ground Rents paper/microfiche files destroyed (WGR Oct 2022; Mountjoy Jul 2024–Jul 2025), not transferred to The National Archives."
+      "preservation_note": "Mountjoy Ltd and Western Ground Rents paper/microfiche files destroyed (WGR Oct 2022; Mountjoy Jul 2024–Jul 2025), not transferred to The National Archives.",
+      "category": "not-held-destroyed",
+      "note": "Mountjoy Ltd and Western Ground Rents paper/microfiche files destroyed (WGR Oct 2022; Mountjoy Jul 2024–Jul 2025), not transferred to The National Archives."
     },
     {
       "institution": "BP Legal (bplegal.co.uk)",
@@ -1034,7 +1104,9 @@
         "latest_rejection": "2026-10-23"
       },
       "preservation_category": "refused",
-      "preservation_note": "Will not confirm a preservation hold."
+      "preservation_note": "Will not confirm a preservation hold.",
+      "category": "refused",
+      "note": "Will not confirm a preservation hold."
     },
     {
       "institution": "Ministry of Defence (Army Secretariat)",
@@ -1048,7 +1120,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "RICS",
@@ -1077,7 +1151,9 @@
           }
         ],
         "latest_rejection": "2026-11-10"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Capital Law",
@@ -1091,7 +1167,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "answered",
+      "note": null
     },
     {
       "institution": "Loosemores",
@@ -1113,7 +1191,9 @@
         "category": "preservation request",
         "verified": true,
         "note": "Earlier request in the same email thread as the 29 October follow-up. The central catalogue backfill is pending PR #86."
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Government Legal Department (Bona Vacantia)",
@@ -1124,10 +1204,12 @@
       "reference": "Gmail Sent 1a1937da867949ed",
       "status": "sent",
       "reply": {
-        "outcome": "no reply yet",
+        "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "partial",
+      "note": "Partial hold only: Mountjoy files BV21111179/1 and /2 are preserved for the time being. How long they will be kept after correspondence ends is not confirmed. Not a full hold."
     },
     {
       "institution": "Hugh James",
@@ -1141,7 +1223,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "no-reply",
+      "note": null
     },
     {
       "institution": "Mount Stuart (Bute archive)",
@@ -1170,7 +1254,9 @@
           }
         ],
         "latest_rejection": "2026-11-06"
-      }
+      },
+      "category": "not-held-destroyed",
+      "note": null
     },
     {
       "institution": "Charity Commission for England and Wales",
@@ -1184,7 +1270,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Court of Appeal (Civil Division), Civil Appeals Office",
@@ -1198,7 +1286,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Cushman & Wakefield Debenham Tie Leung Ltd (successor to Debenham Tewson & Chinnocks / DTZ)",
@@ -1212,7 +1302,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Forest of Cardiff (charity 1002867, company 02591796)",
@@ -1234,7 +1326,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-10-29"
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Historic England",
@@ -1262,7 +1356,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-10-27"
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Information Commissioner's Office",
@@ -1284,7 +1380,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-08-10"
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Natural Resources Wales",
@@ -1298,7 +1396,9 @@
         "outcome": "no reply yet",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Public Services Ombudsman for Wales",
@@ -1312,7 +1412,9 @@
         "outcome": "answered, no refusal on file",
         "rejections": [],
         "fees": []
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "The Wildlife Trust of South and West Wales",
@@ -1334,7 +1436,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-07"
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "Valuation Office Agency",
@@ -1356,7 +1460,9 @@
         ],
         "fees": [],
         "latest_rejection": "2026-11-05"
-      }
+      },
+      "category": "draft-only",
+      "note": null
     },
     {
       "institution": "BP corporate / BP Properties",
@@ -1379,7 +1485,8 @@
         "rejections": [],
         "fees": []
       },
-      "note": "Separate BP corporate / BP Properties request; do not conflate with BP plc archive (28 September) or BP Legal (16 October)."
+      "note": null,
+      "category": "no-reply"
     }
   ],
   "reply_outcomes": [
@@ -1397,7 +1504,7 @@
   },
   "audit": {
     "status": "first-pass reconciliation",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-27",
     "source_email_archive": "unclehowell/bucklerfamily-estate data/core/records/emails/index.json",
     "source_archive_snapshot": "2026-11-14",
     "notes": [
@@ -1408,14 +1515,20 @@
       "Heneb's direct notice is 28 September EV-1516. The 29 May register cross-reference to EV-1071 is not supported by the indexed recipients and is not treated as verified.",
       "Ten draft-only institutions remain drafts; no draft is counted as a sent notice.",
       "This register preserves replies across all requests, not only replies to the preservation notice. It is not a legal assertion that a recipient has accepted a hold.",
-      "18 Dec 2026: dashboard categories reconciled to 54 custodians. Accepted means explicit agreement / named hold only (0). Note-only/general assurance (NLW 1974 HTV clips case-file note, Glamorgan permanent-preservation designation, ADS general position) is not accepted."
+      "18 Dec 2026: dashboard categories reconciled to 54 custodians. Accepted means explicit agreement / named hold only (0). Note-only/general assurance (NLW 1974 HTV clips case-file note, Glamorgan permanent-preservation designation, ADS general position) is not accepted.",
+      "27 Dec 2026: partial holds shown separately (2) instead of being hidden inside other categories — Vale of Glamorgan Council (previous/historic only) and Government Legal Department (Mountjoy BV21111179/1,/2, for the time being). Full holds remain 0. The 54-custodian list is known stale: identification-only candidates are not asked/agreed and are not counted. Category and note now live on every register entry; public/status.json is generated from this file by scripts/build_status.py, never hand-edited."
     ]
   },
   "preservation_categories": [
     {
       "id": "accepted",
-      "label": "Accepted — named hold",
+      "label": "Full holds — named",
       "definition": "Explicit agreement to preserve: named officer, date, systems/scope."
+    },
+    {
+      "id": "partial",
+      "label": "Partial holds",
+      "definition": "Explicit agreement to preserve some records only, or for a limited time. Not a full hold. Vale of Glamorgan Council: previous/historic requests only (16 Dec 2026), wider scope and named officer unconfirmed. Government Legal Department: Mountjoy files BV21111179/1 and /2 preserved for the time being, retention after correspondence unconfirmed."
     },
     {
       "id": "note-only",
