@@ -125,5 +125,72 @@ class RefreshDatabaseTests(unittest.TestCase):
         self.assertEqual(nav["next"]["path"], "/after/")
 
 
+    def test_followups_acknowledgements_assurances_and_access_requests_are_linked(self):
+        register = copy.deepcopy(self.register)
+        entry = register["entries"][0]
+        entry["follow_ups"] = [{
+            "email_record_id": "EV-1001", "message_id": "aaaaaaaaaaaaaaaa",
+            "date": "2026-06-05", "kind": "follow-up", "summary": "Chase only"
+        }]
+        entry["reply"]["acknowledgements"] = [{
+            "email_record_id": "EV-1002", "message_id": "bbbbbbbbbbbbbbbb",
+            "date": "2026-06-06", "kind": "automatic acknowledgement", "summary": "Receipt only"
+        }]
+        entry["reply"]["assurances"] = [{
+            "email_record_id": "EV-1001", "message_id": "aaaaaaaaaaaaaaaa",
+            "date": "2026-06-07", "kind": "general assurance", "summary": "No named hold"
+        }]
+        entry["access_request"] = {
+            "scheme": "FOISA 2002", "submitted_at": "2026-06-03",
+            "email_record_id": "EV-1001", "message_id": "aaaaaaaaaaaaaaaa",
+            "status": "submitted / awaiting response", "deadline": "2026-06-24"
+        }
+        entry["preservation_reply"] = {"outcome": "no reply yet", "hold_confirmed": False}
+        view = db.build_view(register, self.index, self.parts, generated_at="2026-11-28T00:00:00Z")
+        item = view["entries"][0]
+        self.assertEqual(item["follow_up_timeline"][0]["email_record_id"], "EV-1001")
+        self.assertEqual(item["acknowledgement_timeline"][0]["email_record_id"], "EV-1002")
+        self.assertIsNone(item["acknowledgement_timeline"][0]["email"]["transcript"])
+        self.assertEqual(item["assurance_timeline"][0]["email_record_id"], "EV-1001")
+        self.assertEqual(item["access_request"]["email_record_id"], "EV-1001")
+        self.assertEqual(item["access_request"]["deadline"], "2026-06-24")
+        self.assertEqual(view["counts"]["follow_up_items"], 1)
+        self.assertEqual(view["counts"]["acknowledgement_items"], 1)
+        self.assertEqual(view["counts"]["assurance_items"], 1)
+        self.assertEqual(view["counts"]["access_request_items"], 1)
+        self.assertEqual(view["counts"]["preservation_no_reply"], 1)
+        self.assertEqual(view["counts"]["no_reply"], 0)
+
+    def test_missing_followup_and_access_records_remain_explicit_pending_links(self):
+        register = copy.deepcopy(self.register)
+        entry = register["entries"][0]
+        entry["follow_ups"] = [{
+            "email_record_id": "EV-2055", "message_id": "cccccccccccccccc",
+            "date": "2026-11-30", "kind": "follow-up", "summary": "Pending companion record"
+        }]
+        entry["access_request"] = {
+            "scheme": "FOISA 2002", "submitted_at": "2026-11-30",
+            "email_record_id": "EV-2056", "message_id": "dddddddddddddddd",
+            "status": "submitted / awaiting response", "deadline": "2026-12-28"
+        }
+        view = db.build_view(register, self.index, {}, generated_at="2026-11-28T00:00:00Z")
+        item = view["entries"][0]
+        self.assertEqual(item["follow_up_timeline"][0]["email_record_id"], "EV-2055")
+        self.assertIn("pending", item["follow_up_timeline"][0]["email"]["transcript_status"])
+        self.assertEqual(item["access_request"]["email_record_id"], "EV-2056")
+        self.assertIn("pending", item["access_request"]["email"]["transcript_status"])
+        self.assertIn("EV-2055", item["email_references"])
+        self.assertIn("EV-2056", item["email_references"])
+
+    def test_preservation_no_reply_is_separate_from_prior_access_refusal(self):
+        register = copy.deepcopy(self.register)
+        register["entries"][0]["preservation_reply"] = {
+            "outcome": "no reply yet", "hold_confirmed": False
+        }
+        view = db.build_view(register, self.index, self.parts, generated_at="2026-11-28T00:00:00Z")
+        self.assertEqual(view["counts"]["no_reply"], 0)
+        self.assertEqual(view["counts"]["preservation_no_reply"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
