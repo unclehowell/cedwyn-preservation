@@ -1,8 +1,8 @@
 {
   "title": "Register of records preservation notices",
   "subject": "Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth, and land at Llandough and Leckwith",
-  "updated": "2026-12-27T20:41Z",
-  "method": "A notice counts as sent only when the outgoing message is on file. The first-request date is the earliest located sent preservation-related request to that named custodian; drafts, acknowledgements, replies, oversight referrals and later follow-ups do not count. A request does not prove the recipient applied or accepted a hold. Each entry preserves its response history and links to the source email record where available.",
+  "updated": "2027-01-02T01:05:00Z",
+  "method": "A notice counts as sent only when the outgoing message is on file. The first-request date is the earliest located sent preservation-related request to that named custodian; drafts, acknowledgements, replies, oversight referrals and later follow-ups do not count. A request does not prove the recipient applied or accepted a hold. Each entry preserves its response history and links to the source email record where available. Preservation status is now stored separately from general FOI/EIR reply history: a prior refusal on an access request does not count as a reply to a later preservation notice. `follow_ups` do not restart statutory clocks; `acknowledgements` and `assurances` do not count as accepted holds. Combined access/preservation submissions carry a separate `access_request` object with its own scheme, deadline and next avenue.",
   "statuses": [
     "sent",
     "acknowledged",
@@ -145,7 +145,21 @@
       "preservation_category": "not-held-destroyed",
       "preservation_note": "1988 listing file destroyed, no transfer record.",
       "category": "not-held-destroyed",
-      "note": "1988 listing file destroyed, no transfer record."
+      "note": "1988 listing file destroyed, no transfer record. A further preservation notice was sent 10 Dec 2026; no case-specific hold on other record series is confirmed.",
+      "follow_ups": [
+        {
+          "email_record_id": "EV-2911",
+          "message_id": "1a25d5c1338d505e",
+          "date": "2026-12-10",
+          "kind": "supplementary preservation notice",
+          "summary": "Further preservation notice sent on 10 Dec; no case-specific hold confirmation located. Existing not-held/destroyed classification relates to the 1988 listing file only."
+        }
+      ],
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No response to the 10 Dec supplementary preservation notice located. The existing not-held/destroyed classification relates to the 1988 listing file and must not be generalized to every other record series."
+      }
     },
     {
       "institution": "Glamorgan Archives",
@@ -540,7 +554,21 @@
         "fees": []
       },
       "category": "no-reply",
-      "note": null
+      "note": null,
+      "follow_ups": [
+        {
+          "email_record_id": "EV-2904",
+          "message_id": "1a25d5b870a67a86",
+          "date": "2026-12-10",
+          "kind": "supplementary preservation notice",
+          "summary": "Further preservation notice sent 10 Dec; no response or hold confirmation linked to this notice."
+        }
+      ],
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      }
     },
     {
       "institution": "Cardiff County Court / HMCTS Cardiff",
@@ -1334,10 +1362,10 @@
       "institution": "Historic England",
       "type": "public",
       "foi_bound": true,
-      "notice_date": "not yet",
+      "notice_date": "2026-12-10",
       "channel": "email",
-      "reference": "—",
-      "status": "drafted, in hive review",
+      "reference": "Gmail Sent 1a25d5b9c02fbbc4",
+      "status": "sent",
       "reply": {
         "outcome": "rejected / refused",
         "rejections": [
@@ -1357,8 +1385,23 @@
         "fees": [],
         "latest_rejection": "2026-10-27"
       },
-      "category": "draft-only",
-      "note": null
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent. The October EIR 26/04323 replies and 29 Dec internal-review request are separate; no response or named hold to this preservation notice is evidenced.",
+      "first_request": {
+        "email_record_id": "EV-2908",
+        "message_id": "1a25d5b9c02fbbc4",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; sent-message metadata verified."
+      },
+      "preservation_category": "no-reply",
+      "preservation_note": "10 Dec preservation notice sent. The October EIR 26/04323 replies and 29 Dec internal-review request are separate; no response or named hold to this preservation notice is evidenced.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      }
     },
     {
       "institution": "Information Commissioner's Office",
@@ -1444,10 +1487,10 @@
       "institution": "Valuation Office Agency",
       "type": "public",
       "foi_bound": true,
-      "notice_date": "not yet",
-      "channel": "gov.uk contact form",
-      "reference": "—",
-      "status": "drafted, in hive review",
+      "notice_date": "2026-12-10",
+      "channel": "email",
+      "reference": "Gmail Sent 1a25d5c19fe3b3a0",
+      "status": "sent",
       "reply": {
         "outcome": "rejected / refused",
         "rejections": [
@@ -1461,8 +1504,23 @@
         "fees": [],
         "latest_rejection": "2026-11-05"
       },
-      "category": "draft-only",
-      "note": null
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent. The 5 Nov FOI refusal is a separate information response and does not answer this preservation notice; no named hold confirmed.",
+      "first_request": {
+        "email_record_id": "EV-2912",
+        "message_id": "1a25d5c19fe3b3a0",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; sent-message metadata verified."
+      },
+      "preservation_category": "no-reply",
+      "preservation_note": "10 Dec preservation notice sent. The 5 Nov FOI refusal is a separate information response and does not answer this preservation notice; no named hold confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      }
     },
     {
       "institution": "BP corporate / BP Properties",
@@ -1487,6 +1545,354 @@
       },
       "note": null,
       "category": "no-reply"
+    },
+    {
+      "institution": "Health and Safety Executive",
+      "type": "public",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "channel": "email",
+      "reference": "Gmail Sent 1a25d5c0e875bb89",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-2910",
+        "message_id": "1a25d5c0e875bb89",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      },
+      "hold_confirmed": false,
+      "scope_note": "HSE records relating to the identified Great House Farm / Llandough site and associated inspection or enforcement records.",
+      "note": "10 Dec preservation notice sent; no reply or named hold located."
+    },
+    {
+      "institution": "Dŵr Cymru Welsh Water",
+      "type": "private",
+      "foi_bound": false,
+      "notice_date": "2026-12-10",
+      "channel": "email",
+      "reference": "Gmail Sent 1a25d5c08fea6617",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-2909",
+        "message_id": "1a25d5c08fea6617",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Water and sewerage records relating to the identified site, assets and historical plans.",
+      "note": "10 Dec preservation notice sent to a private water undertaker; no reply or named hold located. No FOIA/EIR right is assumed."
+    },
+    {
+      "institution": "Ordnance Survey",
+      "type": "public",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "channel": "email",
+      "reference": "Gmail Sent 1a25d5b971b4b93f",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-2907",
+        "message_id": "1a25d5b971b4b93f",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Historical mapping, survey and property records relating to the identified site.",
+      "note": "10 Dec preservation notice sent; no reply or named hold located."
+    },
+    {
+      "institution": "British Geological Survey / NERC",
+      "type": "public",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "channel": "email",
+      "reference": "Gmail Sent 1a25d5b90f9859d2",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-2906",
+        "message_id": "1a25d5b90f9859d2",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": [
+          {
+            "date": "2026-12-11",
+            "kind": "general institutional assurance",
+            "email_record_id": "EV-2930",
+            "message_id": "1a264b5f0a1fa22b",
+            "summary": "BGS described NGDC's remit to manage, preserve and share UK geoscience data and said data is not routinely destroyed. No named case-specific hold or system flag was confirmed."
+          }
+        ]
+      },
+      "category": "note-only",
+      "preservation_category": "note-only",
+      "preservation_note": "General institutional assurance only; no named case-specific hold, named officer, or system flag confirmed.",
+      "preservation_reply": {
+        "outcome": "general assurance only",
+        "hold_confirmed": false,
+        "note": "General institutional assurance; no named hold, named officer, or system flag confirmed."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Geoscience, borehole and site-investigation records relating to the identified site.",
+      "note": "BGS replied 11 Dec with a general statement about NGDC's preservation remit and non-routine destruction. This is not a named case-specific hold or system flag."
+    },
+    {
+      "institution": "Cardiff Central Library (Local Studies / Manuscripts)",
+      "type": "public",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "channel": "email",
+      "reference": "Gmail Sent 1a25d5b8d0097413",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-2905",
+        "message_id": "1a25d5b8d0097413",
+        "date": "2026-12-10",
+        "category": "preservation notice",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [
+          {
+            "date": "2026-12-24",
+            "kind": "automatic acknowledgement",
+            "email_record_id": "EV-3082",
+            "message_id": "1a2a80a387b639e0",
+            "summary": "Library Cathays automatic acknowledgement to the supplementary notice; it does not confirm a hold or physical inspection."
+          }
+        ],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "acknowledgement only",
+        "hold_confirmed": false,
+        "note": "Automatic acknowledgement only; no substantive preservation confirmation or physical inspection evidenced."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Bute Papers, Cardiff Corporation manuscript and local-studies records relevant to the identified property and historical searches.",
+      "note": "10 Dec preservation notice sent; 24 Dec supplementary notice received an automatic acknowledgement only. No hold or physical inspection is confirmed.",
+      "follow_ups": [
+        {
+          "email_record_id": "EV-3074",
+          "message_id": "1a2a809eed7185f3",
+          "date": "2026-12-24",
+          "kind": "supplementary preservation notice",
+          "summary": "Supplementary preservation notice concerning the 1877 Bute Estate / Daniel Thomas agreement and June 2026 searches."
+        }
+      ]
+    },
+    {
+      "institution": "Penarth Ministry Area / St Dochdwy's Church",
+      "type": "private",
+      "foi_bound": false,
+      "notice_date": "2026-11-30",
+      "channel": "email",
+      "reference": "Gmail Sent 1a20d6b6f9fda8d2",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-3170",
+        "message_id": "1a20d6b6f9fda8d2",
+        "date": "2026-11-30",
+        "category": "private preservation request",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Private parish/ministry-area records and correspondence relating to St Dochdwy's / Llandough.",
+      "note": "Private preservation request sent 30 Nov; chased 30 Dec. No reply or confirmation of a preservation hold; no physical inspection or statutory right of entry is implied.",
+      "follow_ups": [
+        {
+          "email_record_id": "EV-3117",
+          "message_id": "1a2c6715301ed428",
+          "date": "2026-12-30",
+          "kind": "follow-up / chase",
+          "summary": "Follow-up on the 30 Nov preservation request; not a new request or statutory-clock reset. No hold confirmation evidenced."
+        }
+      ]
+    },
+    {
+      "institution": "National Library of Scotland",
+      "type": "public",
+      "foi_bound": true,
+      "notice_date": "2026-12-23",
+      "channel": "email",
+      "reference": "Gmail Sent 1a2a1cd869814b03",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-3029",
+        "message_id": "1a2a1cd869814b03",
+        "date": "2026-12-23",
+        "category": "preservation notice + FOISA request",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Historical records concerning Great House Farm / Llandough and associated land, valuation and transfer records.",
+      "note": "Combined FOISA and preservation request submitted 23 Dec; response deadline 26 Jan 2027 and preservation confirmation requested by 6 Jan. No reply or hold confirmation yet.",
+      "access_request": {
+        "scheme": "Freedom of Information (Scotland) Act 2002",
+        "submitted_at": "2026-12-23",
+        "email_record_id": "EV-3029",
+        "message_id": "1a2a1cd869814b03",
+        "status": "submitted / awaiting response",
+        "deadline": "2027-01-26",
+        "preservation_confirmation_due": "2027-01-06",
+        "scope": "Records concerning Great House Farm / Llandough and associated land transfer and valuation records.",
+        "next_avenue": "On an unsatisfactory response or failure to respond, request review under FOISA, then appeal to the Scottish Information Commissioner.",
+        "clock_note": "A chase or clarification does not restart the statutory clock."
+      },
+      "preservation_confirmation_due": "2027-01-06"
+    },
+    {
+      "institution": "Ministry of Housing, Communities and Local Government",
+      "type": "public",
+      "foi_bound": true,
+      "notice_date": "2026-12-23",
+      "channel": "email",
+      "reference": "Gmail Sent 1a2a1cd855156cde",
+      "status": "sent",
+      "first_request": {
+        "email_record_id": "EV-3030",
+        "message_id": "1a2a1cd855156cde",
+        "date": "2026-12-23",
+        "category": "preservation notice + FOIA/EIR request",
+        "verified": true,
+        "note": "Earliest located sent preservation-related request to this custodian; verified from the sent message and central email index."
+      },
+      "reply": {
+        "outcome": "no reply yet",
+        "rejections": [],
+        "fees": [],
+        "latest_rejection": null,
+        "acknowledgements": [],
+        "assurances": []
+      },
+      "category": "no-reply",
+      "preservation_category": "no-reply",
+      "preservation_note": "Notice sent; no named case-specific hold is confirmed.",
+      "preservation_reply": {
+        "outcome": "no reply yet",
+        "hold_confirmed": false,
+        "note": "No case-specific preservation hold, named officer, or system flag is evidenced. A sent notice or acknowledgement is not proof of a hold or physical inspection."
+      },
+      "hold_confirmed": false,
+      "scope_note": "Records relating to the identified land transfer, compensation, planning and associated government files.",
+      "note": "Combined FOIA/EIR and preservation request submitted 23 Dec. It expressly supplements and does not replace the earlier departmental request. New response deadline 25 Jan 2027; preservation confirmation requested by 6 Jan. No reply or hold confirmation yet.",
+      "access_request": {
+        "scheme": "Freedom of Information Act 2000 / Environmental Information Regulations 2004 where applicable",
+        "submitted_at": "2026-12-23",
+        "email_record_id": "EV-3030",
+        "message_id": "1a2a1cd855156cde",
+        "status": "submitted / awaiting response",
+        "deadline": "2027-01-25",
+        "preservation_confirmation_due": "2027-01-06",
+        "scope": "Supplementary request for records relating to the identified land transfer, compensation, planning and associated government files; expressly does not replace the earlier request.",
+        "next_avenue": "Internal review, then ICO complaint if the response or handling is unsatisfactory.",
+        "clock_note": "This is a separately scoped supplementary request; it does not replace or restart the earlier request's clock."
+      },
+      "preservation_confirmation_due": "2027-01-06"
     }
   ],
   "reply_outcomes": [
@@ -1500,23 +1906,33 @@
     "institutions_with_refusal": 26,
     "refusal_replies": 61,
     "institutions_with_fee_quote": 7,
-    "institutions_no_reply_yet": 15
+    "institutions_no_reply_yet": 22,
+    "preservation_no_reply": 11,
+    "preservation_follow_ups": 4,
+    "preservation_acknowledgements": 1,
+    "preservation_general_assurances": 1,
+    "access_requests": 2
   },
   "audit": {
-    "status": "first-pass reconciliation",
-    "as_of": "2026-12-27",
+    "status": "reconciled through 2027-01-02; companion email catalogue PR pending",
+    "as_of": "2027-01-02",
     "source_email_archive": "unclehowell/bucklerfamily-estate data/core/records/emails/index.json",
-    "source_archive_snapshot": "2026-11-14",
+    "source_archive_snapshot": "2026-12-25 (EV-3085; 30 Dec–1 Jan append remains in estate PR #865)",
     "notes": [
       "First-request dates for Cadw, Loosemores, HM Land Registry, South Wales Police, Wales Office and Heneb were corrected after checking sent email records.",
       "Loosemores' 26 May email is EV-2054 in the companion email archive backfill PR #86; until that PR is merged, its catalogue record link may show as pending.",
       "The 7 June BP corporate email is recorded separately from the 28 September BP plc archive notice and the 16 October BP Legal request.",
       "The 15 May BP notice mentioned in EV-1105 has not been located in the connected Sent mailbox and is not assigned as a verified date.",
       "Heneb's direct notice is 28 September EV-1516. The 29 May register cross-reference to EV-1071 is not supported by the indexed recipients and is not treated as verified.",
-      "Ten draft-only institutions remain drafts; no draft is counted as a sent notice.",
       "This register preserves replies across all requests, not only replies to the preservation notice. It is not a legal assertion that a recipient has accepted a hold.",
       "18 Dec 2026: dashboard categories reconciled to 54 custodians. Accepted means explicit agreement / named hold only (0). Note-only/general assurance (NLW 1974 HTV clips case-file note, Glamorgan permanent-preservation designation, ADS general position) is not accepted.",
-      "27 Dec 2026: partial holds shown separately (2) instead of being hidden inside other categories — Vale of Glamorgan Council (previous/historic only) and Government Legal Department (Mountjoy BV21111179/1,/2, for the time being). Full holds remain 0. The 54-custodian list is known stale: identification-only candidates are not asked/agreed and are not counted. Category and note now live on every register entry; public/status.json is generated from this file by scripts/build_status.py, never hand-edited."
+      "27 Dec 2026: partial holds shown separately (2) instead of being hidden inside other categories — Vale of Glamorgan Council (previous/historic only) and Government Legal Department (Mountjoy BV21111179/1,/2, for the time being). Full holds remain 0. The 54-custodian list is known stale: identification-only candidates are not asked/agreed and are not counted. Category and note now live on every register entry; public/status.json is generated from this file by scripts/build_status.py, never hand-edited.",
+      "2 Jan 2027: 62 custodians; 54 sent preservation notices and 8 remain draft-only. VOA and Historic England moved from draft-only to sent after locating their 10 Dec notices (EV-2912 and EV-2908).",
+      "2 Jan 2027: six new custodians added from sent evidence: HSE, Dŵr Cymru, Ordnance Survey, BGS, Cardiff Central Library and Penarth Ministry Area / St Dochdwy's Church; two further combined preservation/access requests added for National Library of Scotland (FOISA) and MHCLG (FOIA/EIR).",
+      "2 Jan 2027: BGS reply EV-2930 is a general institutional assurance only, not a named case-specific hold. Cardiff Central Library acknowledgement EV-3082 is automatic only, not a hold or physical inspection. Full holds remain 0; partial holds remain 2.",
+      "2 Jan 2027: Cadw and Cardiff Council have later preservation follow-ups EV-2911 and EV-2904; Cardiff Central Library has supplementary notice EV-3074 and automatic acknowledgement EV-3082. St Dochdwy's 30 Nov request EV-3170 and 30 Dec follow-up EV-3117 are in companion estate PR #865 and may appear as pending placeholders until that PR merges.",
+      "2 Jan 2027: NLS FOISA request EV-3029 has a 26 Jan 2027 response deadline; MHCLG supplementary FOIA/EIR request EV-3030 has a 25 Jan 2027 deadline. Both request preservation confirmation by 6 Jan 2027. Chasing does not reset either statutory clock.",
+      "The 62-custodian list remains incomplete. Identification-only candidates are not counted as contacted, and no physical inspection, access right, or preservation hold is inferred from a request or acknowledgement."
     ]
   },
   "preservation_categories": [
