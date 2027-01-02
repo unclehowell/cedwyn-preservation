@@ -7,13 +7,17 @@ Weekly, and whenever a holder replies:
    hold expiring or being withdrawn. Identification-only candidates are
    not counted until asked; only explicit agreement counts as a hold,
    partial scope is recorded as partial, never rounded up.
-2. Update `public/register.json` only (status, reply outcome, category,
-   note, audit date). Never hand-edit generated files.
-3. Regenerate the slice: `python3 scripts/build_status.py`
+2. Update `public/register.json` only (status, reply outcome, preservation category,
+   access-request scheme/deadline/next avenue, follow-ups, acknowledgements, assurances,
+   note and audit date). Keep preservation status separate from replies to other
+   access requests. Acknowledgements and general assurances are not accepted holds.
+   Follow-ups do not reset statutory clocks. Never hand-edit generated files.
+3. Regenerate the status slice: `python3 scripts/build_status.py`
    (writes `public/status.json` + `public/_db/slice-manifest.json` with a
    fingerprint per custodian) and refresh the email slice from the
    central catalogue: `python3 scripts/refresh_db.py`
-   (writes `public/_db/view.json`, only records this register cites).
+   (writes `public/_db/view.json`, only records this register cites, including
+   follow-up, acknowledgement, assurance and access-request links).
 4. Publish in the one single approval bundle: main address and the
    github.io mirror together, same version.
 5. Verify both rendered pages show the new as-of date and counts summing

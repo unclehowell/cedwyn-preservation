@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.1 — 2027-01-02
+
+- Reconciled 62 custodians: 54 sent notices, 8 draft-only, 0 full named holds and 2 partial holds.
+- Corrected VOA and Historic England from draft-only to sent using 10 Dec evidence; added HSE, Dŵr Cymru, Ordnance Survey, BGS, Cardiff Central Library, St Dochdwy's / Penarth Ministry Area, National Library of Scotland and MHCLG.
+- Added separate preservation follow-up, acknowledgement, general-assurance and FOISA/FOIA/EIR access-request timelines. Automatic acknowledgements and general assurances do not count as holds; follow-ups do not reset statutory clocks.
+- Added NLS FOISA deadline 26 Jan 2027 and MHCLG FOIA/EIR deadline 25 Jan 2027; both preservation confirmations requested by 6 Jan 2027.
+- Preserved BGS's general assurance as note-only, Cardiff Central Library's auto-acknowledgement as receipt only, and St Dochdwy's 30 Nov request / 30 Dec follow-up as pending companion catalogue links.
+- Source-change/PR, scheduled and manual refresh now regenerate status.json, slice-manifest.json and view.json together.
+
+
 ## 1.4.0 — 2026-12-27
 
 - Partial holds (2) shown as their own headline and category instead of hidden inside other categories: Vale of Glamorgan Council (previous/historic requests only, 16 Dec 2026; wider scope/named officer unconfirmed) and Government Legal Department (Mountjoy BV21111179/1,/2 preserved for the time being; retention after correspondence unconfirmed). Full holds remain 0; headline renamed "Full holds" so 0 is not read as "nothing preserved at all".
