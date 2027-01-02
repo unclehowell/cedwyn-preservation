@@ -66,26 +66,35 @@ def make_index_maps(index_doc):
 
 def collect_references(register, by_message, by_record):
     message_ids, record_ids = set(), set()
+
+    def add_item(item):
+        if not isinstance(item, dict):
+            return
+        msg = str(item.get("message_id") or "").lower().removeprefix("gm-")
+        if msg:
+            message_ids.add(msg)
+        rid = item.get("email_record_id") or item.get("record_id")
+        if rid:
+            record_ids.add(rid)
+
     for entry in register.get("entries", []):
         msg = parse_gmail_reference(entry.get("reference"))
         if msg:
             message_ids.add(msg)
-        first = entry.get("first_request") or {}
-        first_msg = str(first.get("message_id") or "").lower().removeprefix("gm-")
-        if first_msg:
-            message_ids.add(first_msg)
-        first_record = first.get("email_record_id")
-        if first_record:
-            record_ids.add(first_record)
+        add_item(entry.get("first_request"))
+        for item in entry.get("follow_ups", []) or []:
+            add_item(item)
         reply = entry.get("reply") or {}
         for key in ("rejections", "fees"):
             for item in reply.get(key, []) or []:
                 msg = parse_reply_reference(item.get("reply"))
                 if msg:
                     message_ids.add(msg)
-                rid = item.get("email_record_id")
-                if rid:
-                    record_ids.add(rid)
+                add_item(item)
+        for key in ("acknowledgements", "assurances"):
+            for item in reply.get(key, []) or []:
+                add_item(item)
+        add_item(entry.get("access_request"))
     rows = {}
     for msg in message_ids:
         if msg in by_message:
@@ -183,21 +192,37 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
         message_id = str(row[10] or "").lower().removeprefix("gm-")
         if message_id:
             message_to_record[message_id] = rid
-    # Preserve explicit links for newly catalogued emails whose data PR has not merged yet.
+    # Preserve explicit links for records in companion PRs not yet present on central main.
+    def ensure_placeholder(entry, item, kind, direction="sent"):
+        if not isinstance(item, dict):
+            return
+        rid = item.get("email_record_id") or item.get("record_id")
+        if not rid or rid in emails:
+            return
+        date_value = item.get("date") or item.get("submitted_at")
+        msg = str(item.get("message_id") or "").lower().removeprefix("gm-")
+        emails[rid] = {
+            "id": rid, "title": None, "date": date_value, "date_sort": date_value,
+            "direction": direction, "datetime": date_value, "institutions": [entry.get("institution")],
+            "subject": item.get("subject") or kind, "transcript_status": "central record pending companion email archive update",
+            "transcript": None, "redactions": 0, "attachments_count": 0, "headers_only": False,
+            "transcript_public": False, "catalogue_url": "https://bucklerfamily.estate/catalogue/?id=" + str(rid),
+            "source": "pending central email archive record", "source_record_updated": None,
+            "source_record_revision": None, "source_part": None, "source_message_id": msg or None,
+        }
+        if msg:
+            message_to_record[msg] = rid
+
     for entry in register.get("entries", []):
-        first = entry.get("first_request") or {}
-        rid = first.get("email_record_id")
-        if rid and rid not in emails:
-            emails[rid] = {
-                "id": rid, "title": None, "date": first.get("date"), "date_sort": first.get("date"),
-                "direction": "sent", "datetime": first.get("date"), "institutions": [entry.get("institution")],
-                "subject": None, "transcript_status": "central record pending companion email archive update",
-                "transcript": None, "redactions": 0, "attachments_count": 0, "headers_only": False,
-                "transcript_public": False, "catalogue_url": "https://bucklerfamily.estate/catalogue/?id=" + str(rid),
-                "source": "pending central email archive record", "source_record_updated": None,
-                "source_record_revision": None, "source_part": None,
-                "source_message_id": first.get("message_id"),
-            }
+        ensure_placeholder(entry, entry.get("first_request"), "Preservation request")
+        for item in entry.get("follow_ups", []) or []:
+            ensure_placeholder(entry, item, "Preservation follow-up")
+        reply = entry.get("reply") or {}
+        for item in reply.get("acknowledgements", []) or []:
+            ensure_placeholder(entry, item, "Acknowledgement", "received")
+        for item in reply.get("assurances", []) or []:
+            ensure_placeholder(entry, item, "General assurance", "received")
+        ensure_placeholder(entry, entry.get("access_request"), "Access request")
 
     entries = []
     for source in register.get("entries", []):
@@ -231,13 +256,56 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
                     item_copy["email"] = emails.get(rid)
                 linked_replies.append(item_copy)
         entry["reply_timeline"] = sorted(linked_replies, key=lambda x: (x.get("date") or "", x.get("kind") or ""))
+
+        def link_items(items):
+            linked = []
+            for item in items or []:
+                item_copy = json.loads(json.dumps(item))
+                msg = str(item_copy.get("message_id") or "").lower().removeprefix("gm-")
+                rid = item_copy.get("email_record_id") or item_copy.get("record_id") or message_to_record.get(msg)
+                item_copy["email_record_id"] = rid
+                item_copy["message_id"] = msg or None
+                item_copy["catalogue_url"] = emails.get(rid, {}).get("catalogue_url") if rid else None
+                item_copy["email"] = emails.get(rid) if rid else None
+                linked.append(item_copy)
+            return sorted(linked, key=lambda x: (x.get("date") or x.get("submitted_at") or "", x.get("kind") or ""))
+
+        entry["follow_up_timeline"] = link_items(entry.get("follow_ups", []))
+        entry["acknowledgement_timeline"] = link_items(reply.get("acknowledgements", []))
+        entry["assurance_timeline"] = link_items(reply.get("assurances", []))
+        access = entry.get("access_request")
+        if isinstance(access, dict):
+            access = json.loads(json.dumps(access))
+            access_msg = str(access.get("message_id") or "").lower().removeprefix("gm-")
+            access_rid = access.get("email_record_id") or message_to_record.get(access_msg)
+            access["email_record_id"] = access_rid
+            access["message_id"] = access_msg or None
+            access["catalogue_url"] = emails.get(access_rid, {}).get("catalogue_url") if access_rid else None
+            access["email"] = emails.get(access_rid) if access_rid else None
+            entry["access_request"] = access
+        entry["email_references"] = sorted({x for x in (
+            (entry.get("first_request") or {}).get("record_id"),
+            entry.get("notice_email_record_id"),
+            *[i.get("email_record_id") for i in entry["follow_up_timeline"]],
+            *[i.get("email_record_id") for i in entry["acknowledgement_timeline"]],
+            *[i.get("email_record_id") for i in entry["assurance_timeline"]],
+            (entry.get("access_request") or {}).get("email_record_id"),
+            *[i.get("email_record_id") for i in entry["reply_timeline"]],
+        ) if x})
         entries.append(entry)
 
-    reply_count = sum(len(x.get("reply_timeline", [])) for x in entries)
+    reply_count = sum(len(x.get("reply_timeline", [])) + len(x.get("acknowledgement_timeline", [])) + len(x.get("assurance_timeline", [])) for x in entries)
     sent_count = sum(1 for x in entries if x.get("status") == "sent")
     draft_count = sum(1 for x in entries if str(x.get("status") or "").startswith("drafted"))
     held_count = sum(1 for x in entries if x.get("hold_confirmed") is True)
     no_reply_count = sum(1 for x in entries if (x.get("reply") or {}).get("outcome") == "no reply yet")
+    preservation_no_reply_count = sum(1 for x in entries if ((x.get("preservation_reply") or {}).get("outcome") or (x.get("reply") or {}).get("outcome")) == "no reply yet")
+    preservation_ack_count = sum(1 for x in entries if (x.get("preservation_reply") or {}).get("outcome") == "acknowledgement only")
+    preservation_assurance_count = sum(1 for x in entries if (x.get("preservation_reply") or {}).get("outcome") == "general assurance only")
+    follow_up_count = sum(len(x.get("follow_up_timeline", [])) for x in entries)
+    acknowledgement_count = sum(len(x.get("acknowledgement_timeline", [])) for x in entries)
+    assurance_count = sum(len(x.get("assurance_timeline", [])) for x in entries)
+    access_request_count = sum(1 for x in entries if x.get("access_request"))
     fee_count = sum(1 for x in entries for f in ((x.get("reply") or {}).get("fees") or []))
     generated_at = generated_at or utc_now()
     return {
@@ -262,6 +330,11 @@ def build_view(register, index_doc, part_docs, areas_doc=None, themes_doc=None, 
         "counts": {
             "institutions": len(entries), "sent": sent_count, "drafted": draft_count,
             "held": held_count, "reply_items": reply_count, "no_reply": no_reply_count,
+            "preservation_no_reply": preservation_no_reply_count,
+            "preservation_acknowledgements": preservation_ack_count,
+            "preservation_general_assurances": preservation_assurance_count,
+            "follow_up_items": follow_up_count, "acknowledgement_items": acknowledgement_count,
+            "assurance_items": assurance_count, "access_request_items": access_request_count,
             "fees": fee_count, "cached_emails": len(emails),
             "public_transcripts": sum(1 for x in emails.values() if x.get("transcript_public")),
         },
