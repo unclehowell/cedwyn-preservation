@@ -1,13 +1,13 @@
 {
   "schema": "preservation-status-v1",
-  "generated_at": "2026-12-27",
+  "generated_at": "2027-01-02",
   "counts": {
-    "institutions": 54,
-    "sent": 44,
-    "drafted": 10,
+    "institutions": 62,
+    "sent": 54,
+    "drafted": 8,
     "held": 0,
     "reply_items": 80,
-    "no_reply": 15
+    "no_reply": 22
   },
   "entries": [
     {
@@ -40,7 +40,7 @@
         "outcome": "rejected / refused"
       },
       "category": "not-held-destroyed",
-      "note": "1988 listing file destroyed, no transfer record."
+      "note": "1988 listing file destroyed, no transfer record. A further preservation notice was sent 10 Dec 2026; no case-specific hold on other record series is confirmed."
     },
     {
       "institution": "Glamorgan Archives",
@@ -765,18 +765,18 @@
     {
       "institution": "Historic England",
       "type": "public",
-      "status": "drafted",
+      "status": "sent",
       "channel": "email",
       "foi_bound": true,
-      "notice_date": null,
+      "notice_date": "2026-12-10",
       "first_request": {
-        "date": null
+        "date": "2026-12-10"
       },
       "reply": {
         "outcome": "rejected / refused"
       },
-      "category": "draft-only",
-      "note": null
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent. The October EIR 26/04323 replies and 29 Dec internal-review request are separate; no response or named hold to this preservation notice is evidenced."
     },
     {
       "institution": "Information Commissioner's Office",
@@ -845,18 +845,18 @@
     {
       "institution": "Valuation Office Agency",
       "type": "public",
-      "status": "drafted",
-      "channel": "gov.uk contact form",
+      "status": "sent",
+      "channel": "email",
       "foi_bound": true,
-      "notice_date": null,
+      "notice_date": "2026-12-10",
       "first_request": {
-        "date": null
+        "date": "2026-12-10"
       },
       "reply": {
         "outcome": "rejected / refused"
       },
-      "category": "draft-only",
-      "note": null
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent. The 5 Nov FOI refusal is a separate information response and does not answer this preservation notice; no named hold confirmed."
     },
     {
       "institution": "BP corporate / BP Properties",
@@ -873,6 +873,134 @@
       },
       "category": "no-reply",
       "note": null
+    },
+    {
+      "institution": "Health and Safety Executive",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "first_request": {
+        "date": "2026-12-10"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent; no reply or named hold located."
+    },
+    {
+      "institution": "Dŵr Cymru Welsh Water",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-12-10",
+      "first_request": {
+        "date": "2026-12-10"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent to a private water undertaker; no reply or named hold located. No FOIA/EIR right is assumed."
+    },
+    {
+      "institution": "Ordnance Survey",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "first_request": {
+        "date": "2026-12-10"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent; no reply or named hold located."
+    },
+    {
+      "institution": "British Geological Survey / NERC",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "first_request": {
+        "date": "2026-12-10"
+      },
+      "reply": {
+        "outcome": "answered, no refusal on file"
+      },
+      "category": "note-only",
+      "note": "BGS replied 11 Dec with a general statement about NGDC's preservation remit and non-routine destruction. This is not a named case-specific hold or system flag."
+    },
+    {
+      "institution": "Cardiff Central Library (Local Studies / Manuscripts)",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-12-10",
+      "first_request": {
+        "date": "2026-12-10"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "10 Dec preservation notice sent; 24 Dec supplementary notice received an automatic acknowledgement only. No hold or physical inspection is confirmed."
+    },
+    {
+      "institution": "Penarth Ministry Area / St Dochdwy's Church",
+      "type": "private",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": false,
+      "notice_date": "2026-11-30",
+      "first_request": {
+        "date": "2026-11-30"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "Private preservation request sent 30 Nov; chased 30 Dec. No reply or confirmation of a preservation hold; no physical inspection or statutory right of entry is implied."
+    },
+    {
+      "institution": "National Library of Scotland",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-12-23",
+      "first_request": {
+        "date": "2026-12-23"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "Combined FOISA and preservation request submitted 23 Dec; response deadline 26 Jan 2027 and preservation confirmation requested by 6 Jan. No reply or hold confirmation yet."
+    },
+    {
+      "institution": "Ministry of Housing, Communities and Local Government",
+      "type": "public",
+      "status": "sent",
+      "channel": "email",
+      "foi_bound": true,
+      "notice_date": "2026-12-23",
+      "first_request": {
+        "date": "2026-12-23"
+      },
+      "reply": {
+        "outcome": "no reply yet"
+      },
+      "category": "no-reply",
+      "note": "Combined FOIA/EIR and preservation request submitted 23 Dec. It expressly supplements and does not replace the earlier departmental request. New response deadline 25 Jan 2027; preservation confirmation requested by 6 Jan. No reply or hold confirmation yet."
     }
   ]
 }
