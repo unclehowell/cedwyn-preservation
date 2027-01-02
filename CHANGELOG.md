@@ -7,7 +7,7 @@
 - Added separate preservation follow-up, acknowledgement, general-assurance and FOISA/FOIA/EIR access-request timelines. Automatic acknowledgements and general assurances do not count as holds; follow-ups do not reset statutory clocks.
 - Added NLS FOISA deadline 26 Jan 2027 and MHCLG FOIA/EIR deadline 25 Jan 2027; both preservation confirmations requested by 6 Jan 2027.
 - Preserved BGS's general assurance as note-only, Cardiff Central Library's auto-acknowledgement as receipt only, and St Dochdwy's 30 Nov request / 30 Dec follow-up as pending companion catalogue links.
-- Scheduled/manual refresh now regenerates status.json, slice-manifest.json and view.json together.
+- Source-change/PR, scheduled and manual refresh now regenerate status.json, slice-manifest.json and view.json together.
 
 
 ## 1.4.0 — 2026-12-27
