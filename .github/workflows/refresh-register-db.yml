@@ -45,9 +45,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Build generated register slices
+        run: |
+          python scripts/build_status.py
+          python scripts/refresh_db.py
+      - name: Ensure generated outputs are current
+        run: git diff --exit-code -- public/status.json public/_db/slice-manifest.json public/_db/view.json
       - name: Validate source JSON
         run: |
           python -m json.tool public/register.json >/dev/null
+          python -m json.tool public/status.json >/dev/null
+          python -m json.tool public/_db/slice-manifest.json >/dev/null
           python -m json.tool public/_db/view.json >/dev/null
       - name: Test central catalogue cache projection
         run: python -m unittest discover -s tests -v
@@ -67,16 +75,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Build generated register slices
+        run: python scripts/build_status.py
       - name: Refresh linked central catalogue records
         run: python scripts/refresh_db.py
-      - name: Commit cache changes only
+      - name: Commit generated cache changes only
         run: |
-          if git diff --quiet -- public/_db/view.json; then
-            echo "The linked catalogue snapshot is unchanged."
+          if git diff --quiet -- public/status.json public/_db/slice-manifest.json public/_db/view.json; then
+            echo "The generated preservation register snapshots are unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/_db/view.json
-          git commit -m "Refresh preservation register catalogue cache"
+          git add public/status.json public/_db/slice-manifest.json public/_db/view.json
+          git commit -m "Refresh generated preservation register snapshots"
           git push
