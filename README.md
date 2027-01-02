@@ -28,7 +28,7 @@ Run locally:
 python scripts/refresh_db.py
 ```
 
-The GitHub Actions workflow runs the validation tests on relevant pushes and pull requests, and refreshes the database daily at 05:17 UTC (or manually via workflow dispatch). The job regenerates and commits only derived outputs: `public/status.json`, `public/_db/slice-manifest.json` and `public/_db/view.json`; it never alters the hand-maintained register.
+The GitHub Actions workflow regenerates the derived status and email slices on relevant pushes and pull requests, and refreshes them daily at 05:17 UTC (or manually via workflow dispatch). On a PR, generated outputs are committed only to that PR branch; main is not changed until merge. The job regenerates and commits only derived outputs: `public/status.json`, `public/_db/slice-manifest.json` and `public/_db/view.json`; it never alters the hand-maintained register.
 
 ## Front-end
 
