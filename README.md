@@ -37,7 +37,7 @@ The responsive GUI includes:
 - dashboard totals for institutions, sent notices, draft-only entries, held status, reply records and no-reply status;
 - filters for custodian type, request status, reply outcome and first-request date range;
 - text search and first-request date/name sorting;
-- a custodian detail modal showing first-request evidence, current notice email, status, channel, FOI/EIR coverage, scope notes and the reply/fee chronology plus preservation follow-ups, acknowledgements, general assurances and linked access-request evidence;
+- a custodian detail modal showing first-request evidence, current notice email, status, channel, FOI/EIR coverage, scope notes and the reply/fee chronology; the generated read model additionally carries separate follow-up, acknowledgement, assurance and access-request timelines for downstream use (not yet rendered as separate UI panels);
 - public-safe email transcripts loaded from the central catalogue through the Worker API;
 - the standard 59-slot webapp selector, resolved from `/areas.json`, with a `56 of 59` fallback from the registered app slot.
 
@@ -66,7 +66,11 @@ A request does not prove that the custodian accepted or applied a hold. Eight dr
 python -m unittest discover -s tests -v
 node --check public/app.js
 node --check worker/bfe-preservation.js
+python scripts/build_status.py
+python scripts/refresh_db.py
 python -m json.tool public/register.json >/dev/null
+python -m json.tool public/status.json >/dev/null
+python -m json.tool public/_db/slice-manifest.json >/dev/null
 python -m json.tool public/_db/view.json >/dev/null
 ```
 
